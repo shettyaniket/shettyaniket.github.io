@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Anayna Turns 10 • KATSEYE VIP Backstage Pass</title>
+  <meta name="description" content="You're invited to Anayna's 10th Birthday KATSEYE VIP Party — Wed, 23 Dec 2026, 11 AM–2 PM, Malad West, Mumbai. Tap to RSVP." />
+  <meta name="theme-color" content="#F6F0FF" />
+
+  <!-- Open Graph / rich link preview (WhatsApp, iMessage, etc.) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Anayna Turns 10 • KATSEYE VIP Party 🎀" />
+  <meta property="og:description" content="You're on the guest list! Wed, 23 Dec 2026 · 11 AM–2 PM · Malad West. Tap to RSVP." />
+  <meta property="og:url" content="https://www.aniketshetty.com/RSVP" />
+  <!-- TODO: host a 1200x630 preview image and set its absolute URL below for a rich WhatsApp preview -->
+  <meta property="og:image" content="https://www.aniketshetty.com/RSVP/preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Inline SVG favicon (VIP star) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2314111F'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%23F9B8D9'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS (Play CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Modern Editorial & Y2K Display Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Syne"', '"Space Grotesk"', 'system-ui', 'sans-serif'],
+            editorial: ['"Instrument Serif"', 'Georgia', 'serif'],
+            monoTech: ['"Space Grotesk"', 'ui-monospace', 'monospace'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            katInk: '#14111F',
+            katPearl: '#FCF9FF',
+            katLavender: '#EFE6FF',
+            katPurple: '#A882F6',
+            katPink: '#F9B8D9',
+            katRose: '#D63E88',
+            katMint: '#CCF7E5',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS
+       Layout: single-column "backstage pass" ticket stack, max 32rem,
+       committed bright-holographic look (invitation = single theme).
+    ========================================================= */
+    :root {
+      --bg: #F6F0FF;
+      --ink: #14111F;
+      --pearl: #FCF9FF;
+      --rose: #D63E88;
+      --purple: #A882F6;
+      --pink: #F9B8D9;
+      color-scheme: light;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(249, 184, 217, 0.52) 0px, transparent 46%),
+        radial-gradient(circle at 88% 14%, rgba(168, 130, 246, 0.34) 0px, transparent 48%),
+        radial-gradient(circle at 50% 95%, rgba(186, 230, 253, 0.45) 0px, transparent 52%),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.35), rgba(246, 240, 255, 0.85));
+      background-attachment: fixed;
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fine film grain for a tactile, premium finish */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -5;
+      pointer-events: none;
+      opacity: 0.4;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    }
+
+    /* Frosted Glass Surface Elevation */
+    .glass-card {
+      background: rgba(252, 249, 255, 0.82);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+    }
+
+    /* Holographic Iridescent Foil Frame */
+    .holo-foil {
+      background: linear-gradient(
+        130deg,
+        #f5d0fe 0%,
+        #fbcfe8 22%,
+        #e0e7ff 45%,
+        #bae6fd 68%,
+        #f3e8ff 88%,
+        #fbcfe8 100%
+      );
+      background-size: 240% 240%;
+      animation: holoFlow 8s ease infinite;
+    }
+
+    @keyframes holoFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Subtle Shimmer Sweep across VIP Pass */
+    .shimmer-card { position: relative; overflow: hidden; }
+    .shimmer-card::after {
+      content: '';
+      position: absolute;
+      inset: -100%;
+      background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.48) 50%, transparent 58%);
+      transform: translateX(-100%);
+      animation: cardSweep 6.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes cardSweep {
+      0%, 65% { transform: translateX(-60%); }
+      100% { transform: translateX(65%); }
+    }
+
+    /* Tactile Neo-Y2K Button Press */
+    .pop-btn {
+      box-shadow: 0 3px 0 #14111F;
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease;
+    }
+    .pop-btn:hover { transform: translateY(-1.5px); box-shadow: 0 5px 0 #14111F; }
+    .pop-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #14111F; }
+
+    /* 3D Tap-to-Flip Schedule Cards */
+    .flip-stage { perspective: 1100px; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 158px;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-stage.is-flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back { transform: rotateY(180deg); }
+
+    /* Ticket Punch-Hole Divider */
+    .ticket-divider { position: relative; border-top: 2px dashed rgba(20, 17, 31, 0.22); }
+    .ticket-divider::before,
+    .ticket-divider::after {
+      content: '';
+      position: absolute;
+      top: -12px;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background-color: #F6F0FF;
+      border: 2px solid #14111F;
+    }
+    .ticket-divider::before { left: -28px; }
+    .ticket-divider::after { right: -28px; }
+
+    /* Lightweight DOM Floating Star Burst */
+    .burst-star {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-weight: 800;
+      user-select: none;
+      animation: starBurstFloat 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes starBurstFloat {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.5) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--rot)); }
+    }
+
+    /* Gentle Shake Feedback */
+    @keyframes puzzleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .puzzle-shake { animation: puzzleShake 0.28s ease-in-out; }
+
+    /* Pop-in Reveal Animation for Unlocked Song Cards */
+    @keyframes cardPopReveal {
+      0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .card-reveal-anim { animation: cardPopReveal 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Camera / VIP Pass Flash Effect on Unlock */
+    @keyframes passFlashSweep {
+      0% { opacity: 0.95; transform: translateX(-110%) skewX(-18deg); }
+      100% { opacity: 0; transform: translateX(180%) skewX(-18deg); }
+    }
+    .pass-flash-overlay {
+      position: absolute;
+      inset: -20%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.25) 35%, rgba(255,255,255,0.98) 50%, rgba(255,255,255,0.25) 65%, transparent 100%);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 20;
+    }
+    .pass-flash-active .pass-flash-overlay { animation: passFlashSweep 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes passScreenFlash {
+      0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.95), 0 6px 0 #14111F; }
+      45% { box-shadow: 0 0 38px 10px rgba(249,184,217,0.9), 0 6px 0 #14111F; }
+      100% { box-shadow: 0 0 0 0 rgba(255,255,255,0), 0 6px 0 #14111F; }
+    }
+    .pass-flash-active { animation: passScreenFlash 0.75s ease-out; }
+
+    /* Spinning Pass Loader */
+    @keyframes passSpin { to { transform: rotate(360deg); } }
+    .pass-spinner {
+      width: 22px;
+      height: 22px;
+      border: 3px solid rgba(20, 17, 31, 0.18);
+      border-top-color: #D63E88;
+      border-radius: 9999px;
+      animation: passSpin 0.7s linear infinite;
+    }
+
+    /* Field attention nudge for validation */
+    .field-nudge { box-shadow: 0 0 0 3px rgba(214, 62, 136, 0.35) !important; border-color: #D63E88 !important; }
+
+    /* Micro-polished Focus & Selection Rings */
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid #D63E88;
+      outline-offset: 2px;
+    }
+
+    /* =========================================================
+       REDUCED MOTION — honour the OS "reduce motion" setting
+    ========================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .holo-foil,
+      .shimmer-card::after,
+      .pass-spinner,
+      .card-reveal-anim,
+      .pass-flash-active,
+      .pass-flash-active .pass-flash-overlay,
+      .puzzle-shake { animation: none !important; }
+      .pop-btn { transition: background-color 0.18s ease; }
+      .pop-btn:hover { transform: none; }
+      .flip-inner { transition: none; }
+      #ambient-orb-left, #ambient-orb-right { transition: none !important; transform: none !important; }
+      .grain-overlay { display: none; }
+    }
+
+    /* Clean print of the invite */
+    @media print {
+      body { background: #fff; }
+      .grain-overlay, #ambient-orb-left, #ambient-orb-right, #hero-rsvp-cta { display: none !important; }
+      .pop-btn, .glass-card, .holo-foil { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-6 px-3.5 sm:py-12 sm:px-6 flex flex-col items-center selection:bg-katPink selection:text-katInk">
+
+  <!-- Fine grain texture -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Ambient Floating Sparkle Accents (Pointer-Safe) -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10" aria-hidden="true">
+    <div id="ambient-orb-left" class="w-64 h-64 rounded-full bg-katPink/25 blur-3xl absolute -top-12 -left-16 transition-transform duration-500 ease-out"></div>
+    <div id="ambient-orb-right" class="w-72 h-72 rounded-full bg-katPurple/20 blur-3xl absolute top-1/3 -right-20 transition-transform duration-500 ease-out"></div>
+  </div>
+
+  <!-- Main Single-Column VIP Ticket Container -->
+  <main class="w-full max-w-lg space-y-6">
+
+    <!-- =========================================================
+         1. HERO VIP BACKSTAGE PASS CARD
+    ========================================================= -->
+    <section class="holo-foil p-1.5 rounded-[32px] border-2 border-katInk shadow-[0_8px_0_#14111F]">
+      <div class="shimmer-card glass-card rounded-[26px] border-2 border-katInk p-5 sm:p-7 text-center relative">
+
+        <!-- Lanyard Punch Slot -->
+        <div class="mx-auto mb-3.5 w-14 h-3 rounded-full bg-[#F6F0FF] border-2 border-katInk shadow-inner" aria-hidden="true"></div>
+
+        <!-- Top Tour Badge -->
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-katInk text-white font-monoTech text-[10px] sm:text-[11px] font-bold tracking-[0.15em] uppercase">
+          <span class="text-katPink">✦</span>
+          <span>KATSEYE WORLD TOUR // VIP ALL-ACCESS PASS</span>
+          <span class="text-katPurple">✦</span>
+        </div>
+
+        <!-- Circular Holographic VIP Portrait Frame
+             To use a real photo: replace the src below with a WEB-FRIENDLY image
+             (.jpg / .png / .webp — NOT .heic) placed next to this file,
+             e.g. src="anayna.jpg". A graceful monogram shows until then. -->
+        <div class="relative mx-auto mt-5 mb-4 w-32 h-32 sm:w-36 sm:h-36">
+          <div class="holo-foil w-full h-full rounded-full p-1.5 border-2 border-katInk shadow-md">
+            <img
+              id="anayna-portrait"
+              src="anayna.jpg"
+              alt="Anayna, the birthday star"
+              class="w-full h-full object-cover object-top rounded-full bg-katLavender border border-katInk/25"
+            />
+          </div>
+          <!-- Floating Age Badge -->
+          <span class="absolute -bottom-1 right-0 px-2.5 py-0.5 rounded-full bg-katInk text-white font-monoTech text-[11px] font-bold tracking-wider border-2 border-white shadow">
+            VIP ★ 10
+          </span>
+        </div>
+
+        <!-- Headline & Soft Is Strong Tagline -->
+        <p class="font-monoTech text-[11px] font-bold uppercase tracking-[0.22em] text-katRose mb-1.5">
+          SOFT IS STRONG • CELEBRATION EDITION
+        </p>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-katInk leading-none text-balance">
+          ANAYNA TURNS <span class="font-editorial italic font-normal text-4xl sm:text-[2.85rem] text-katRose">10</span>
+        </h1>
+        <p class="mt-3 text-sm sm:text-[15px] text-katInk/80 font-medium leading-relaxed max-w-sm mx-auto">
+          You're on the exclusive guest list! Join us for an afternoon of hands-on art, delicious treats &amp; KATSEYE vibes.
+        </p>
+
+        <!-- Key Event Date & Time Pill Bar -->
+        <div class="mt-5 grid grid-cols-2 gap-2.5 text-left">
+          <div class="bg-white/85 border-2 border-katInk rounded-2xl p-3 shadow-[0_2px_0_#14111F]">
+            <span class="block font-monoTech text-[10px] font-bold uppercase tracking-wider text-katInk/65">DATE</span>
+            <span class="font-extrabold text-sm sm:text-base text-katInk">Wed, 23 Dec 2026</span>
+          </div>
+          <div class="bg-katPink/35 border-2 border-katInk rounded-2xl p-3 shadow-[0_2px_0_#14111F]">
+            <span class="block font-monoTech text-[10px] font-bold uppercase tracking-wider text-katInk/65">SHOWTIME</span>
+            <span class="font-extrabold text-sm sm:text-base text-katInk">11:00 AM – 2:00 PM</span>
+          </div>
+        </div>
+
+        <!-- Ticket Perforation Divider -->
+        <div class="ticket-divider my-5" aria-hidden="true"></div>
+
+        <!-- =========================================================
+             2. LIVE COUNTDOWN TIMER (Dec 23, 2026 @ 11:00 AM IST)
+        ========================================================= -->
+        <div>
+          <p class="font-monoTech text-[11px] font-bold uppercase tracking-[0.16em] text-katInk/70 mb-2.5">
+            ⏳ COUNTDOWN TO DOORS OPEN (IST)
+          </p>
+          <div id="countdown-grid" class="grid grid-cols-4 gap-2" aria-live="polite">
+            <div class="bg-white border-2 border-katInk rounded-2xl py-2.5 px-1 shadow-[0_3px_0_#14111F]">
+              <div id="cd-days" class="font-display text-xl sm:text-2xl font-extrabold text-katInk tabular-nums">--</div>
+              <div class="font-monoTech text-[10px] font-bold uppercase text-katInk/65">Days</div>
+            </div>
+            <div class="bg-white border-2 border-katInk rounded-2xl py-2.5 px-1 shadow-[0_3px_0_#14111F]">
+              <div id="cd-hours" class="font-display text-xl sm:text-2xl font-extrabold text-katInk tabular-nums">--</div>
+              <div class="font-monoTech text-[10px] font-bold uppercase text-katInk/65">Hours</div>
+            </div>
+            <div class="bg-white border-2 border-katInk rounded-2xl py-2.5 px-1 shadow-[0_3px_0_#14111F]">
+              <div id="cd-mins" class="font-display text-xl sm:text-2xl font-extrabold text-katInk tabular-nums">--</div>
+              <div class="font-monoTech text-[10px] font-bold uppercase text-katInk/65">Mins</div>
+            </div>
+            <div class="bg-white border-2 border-katInk rounded-2xl py-2.5 px-1 shadow-[0_3px_0_#14111F]">
+              <div id="cd-secs" class="font-display text-xl sm:text-2xl font-extrabold text-katRose tabular-nums">--</div>
+              <div class="font-monoTech text-[10px] font-bold uppercase text-katInk/65">Secs</div>
+            </div>
+          </div>
+          <p id="countdown-live" class="hidden mt-2.5 font-display text-base font-extrabold text-katRose">
+            🎉 It's party time — see you at the studio!
+          </p>
+        </div>
+
+        <!-- Primary action, surfaced immediately -->
+        <a
+          id="hero-rsvp-cta"
+          href="#rsvp-section"
+          class="pop-btn mt-5 inline-flex w-full items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-katRose text-white border-2 border-katInk font-extrabold text-sm"
+        >
+          RSVP for Anayna ↓
+        </a>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. INTERACTIVE TAP-TO-FLIP SCHEDULE CARDS
+    ========================================================= -->
+    <section class="glass-card border-2 border-katInk rounded-[28px] p-5 sm:p-6 shadow-[0_6px_0_#14111F]">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="font-monoTech text-[11px] font-bold uppercase tracking-widest text-katRose">EVENT SETLIST</span>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-katInk tracking-tight">Party Lineup</h2>
+        </div>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/90 border border-katInk text-katInk shadow-[0_2px_0_#14111F]">
+          Tap cards to flip ↻
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+
+        <!-- Card 1: 1.5-Hour Art Workshop -->
+        <div
+          class="flip-stage cursor-pointer select-none"
+          role="button"
+          tabindex="0"
+          aria-label="Flip card for 1.5-Hour Art Workshop details"
+          onclick="this.classList.toggle('is-flipped')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('is-flipped');}"
+        >
+          <div class="flip-inner">
+            <div class="flip-face rounded-2xl bg-gradient-to-br from-katLavender via-white to-katPink/40 border-2 border-katInk p-4 flex flex-col justify-between shadow-[0_3px_0_#14111F]">
+              <div class="flex items-center justify-between">
+                <span class="font-monoTech text-[11px] font-bold px-2 py-0.5 rounded-md bg-katInk text-white">11:00 AM – 12:30 PM</span>
+                <span class="text-lg" aria-hidden="true">🎨</span>
+              </div>
+              <div>
+                <h3 class="font-extrabold text-base text-katInk leading-snug">1.5-Hour Art Workshop</h3>
+                <p class="text-xs font-semibold text-katRose mt-1">Tap to reveal studio activity →</p>
+              </div>
+            </div>
+            <div class="flip-face flip-back rounded-2xl bg-katInk text-white border-2 border-katInk p-4 flex flex-col justify-between shadow-[0_3px_0_#A882F6]">
+              <div class="flex items-center justify-between">
+                <span class="font-monoTech text-[10px] font-bold uppercase tracking-wider text-katPink">ACT 01 • CREATIVE LAB</span>
+                <span class="text-xs text-white/70">↻ Flip</span>
+              </div>
+              <p class="text-xs sm:text-[13px] font-medium leading-relaxed text-white/95">
+                <strong>Candle Making &amp; Texture Painting Studio</strong> — craft your own custom keepsake! All supplies provided.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Lunch, Cake & KATSEYE Beats -->
+        <div
+          class="flip-stage cursor-pointer select-none"
+          role="button"
+          tabindex="0"
+          aria-label="Flip card for Lunch, Cake and KATSEYE Beats details"
+          onclick="this.classList.toggle('is-flipped')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('is-flipped');}"
+        >
+          <div class="flip-inner">
+            <div class="flip-face rounded-2xl bg-gradient-to-br from-katPink/45 via-white to-katLavender/70 border-2 border-katInk p-4 flex flex-col justify-between shadow-[0_3px_0_#14111F]">
+              <div class="flex items-center justify-between">
+                <span class="font-monoTech text-[11px] font-bold px-2 py-0.5 rounded-md bg-katInk text-white">12:30 PM – 2:00 PM</span>
+                <span class="text-lg" aria-hidden="true">🎂</span>
+              </div>
+              <div>
+                <h3 class="font-extrabold text-base text-katInk leading-snug">Lunch, Cake &amp; KATSEYE Beats</h3>
+                <p class="text-xs font-semibold text-katRose mt-1">Tap to see finale details →</p>
+              </div>
+            </div>
+            <div class="flip-face flip-back rounded-2xl bg-katInk text-white border-2 border-katInk p-4 flex flex-col justify-between shadow-[0_3px_0_#F9B8D9]">
+              <div class="flex items-center justify-between">
+                <span class="font-monoTech text-[10px] font-bold uppercase tracking-wider text-katMint">ACT 02 • FINALE</span>
+                <span class="text-xs text-white/70">↻ Flip</span>
+              </div>
+              <p class="text-xs sm:text-[13px] font-medium leading-relaxed text-white/95">
+                Delicious lunch spread, birthday cake cutting, and non-stop KATSEYE hits.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. INTERACTIVE KATSEYE SONG PUZZLE & PICKER
+    ========================================================= -->
+    <section class="glass-card border-2 border-katInk rounded-[28px] p-5 sm:p-6 shadow-[0_6px_0_#14111F]">
+      <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+        <div>
+          <span class="font-monoTech text-[11px] font-bold uppercase tracking-widest text-katRose">KIDS SOUNDCHECK GAME</span>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-katInk tracking-tight">Answer Clues to Unlock Song Cards</h2>
+          <p class="text-xs text-katInk/75 mt-1 leading-relaxed">
+            Easy 10-year-old clues! Solve a question to pop open the hidden song card and pick it for your RSVP.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="puzzle-progress" class="font-monoTech text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/90 border border-katInk text-katInk">0/4 Unlocked</span>
+          <button type="button" id="reveal-all-cards-btn" class="pop-btn px-3 py-1.5 rounded-xl bg-katPink/60 hover:bg-katPink border-2 border-katInk font-monoTech text-[11px] font-extrabold text-katInk cursor-pointer">
+            🔓 Reveal All Cards
+          </button>
+        </div>
+      </div>
+
+      <div id="song-puzzle-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+
+        <!-- Puzzle 1 -> Touch -->
+        <div data-song="Touch" data-answer="touch" class="song-puzzle-card rounded-2xl bg-white border-2 border-katInk p-3.5 shadow-[0_3px_0_#14111F] transition-all">
+          <div class="puzzle-locked-view space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-monoTech text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-katLavender border border-katInk/30 text-katInk">QUESTION 01 • CARD HIDDEN</span>
+              <span class="text-[11px] font-monoTech font-bold text-katRose">5 LETTERS</span>
+            </div>
+            <p class="text-xs font-bold text-katInk leading-snug">When you tap something with your hand or finger, what is that word? (Hint: KATSEYE's sweet, gentle hit!)</p>
+            <form class="puzzle-guess-form flex gap-1.5 pt-0.5">
+              <input type="text" placeholder="Type your answer..." aria-label="Answer question 1 to unlock Touch song card" class="puzzle-input w-full min-w-0 px-2.5 py-2 rounded-xl bg-katPearl border-2 border-katInk text-xs font-bold text-katInk placeholder:text-katInk/40 focus:outline-none focus:ring-2 focus:ring-katPurple" />
+              <button type="submit" class="pop-btn shrink-0 px-3 py-2 rounded-xl bg-katInk text-white font-monoTech text-xs font-bold cursor-pointer">Unlock</button>
+            </form>
+            <p class="puzzle-feedback hidden text-[11px] font-bold text-katRose" role="status"></p>
+          </div>
+          <button type="button" data-song="Touch" class="song-pill puzzle-unlocked-view hidden w-full h-full min-h-[116px] flex-col justify-between p-2 rounded-xl bg-gradient-to-br from-katLavender/80 via-white to-katPink/50 text-left cursor-pointer">
+            <div class="flex items-center justify-between w-full">
+              <span class="font-monoTech text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-katMint border border-katInk text-katInk">CARD UNLOCKED ✓</span>
+              <span class="song-check text-xs font-monoTech font-bold px-2 py-0.5 rounded bg-katLavender text-katInk">PICK</span>
+            </div>
+            <div class="mt-2">
+              <div class="text-base font-extrabold text-katInk">✨ Touch</div>
+              <div class="text-[11px] font-semibold text-katInk/75">Tap card to add to your RSVP!</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Puzzle 2 -> Debut -->
+        <div data-song="Debut" data-answer="debut" class="song-puzzle-card rounded-2xl bg-white border-2 border-katInk p-3.5 shadow-[0_3px_0_#14111F] transition-all">
+          <div class="puzzle-locked-view space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-monoTech text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-katLavender border border-katInk/30 text-katInk">QUESTION 02 • CARD HIDDEN</span>
+              <span class="text-[11px] font-monoTech font-bold text-katRose">5 LETTERS</span>
+            </div>
+            <p class="text-xs font-bold text-katInk leading-snug">What word means a singer's very first big public launch or stage entrance?</p>
+            <form class="puzzle-guess-form flex gap-1.5 pt-0.5">
+              <input type="text" placeholder="Type your answer..." aria-label="Answer question 2 to unlock Debut song card" class="puzzle-input w-full min-w-0 px-2.5 py-2 rounded-xl bg-katPearl border-2 border-katInk text-xs font-bold text-katInk placeholder:text-katInk/40 focus:outline-none focus:ring-2 focus:ring-katPurple" />
+              <button type="submit" class="pop-btn shrink-0 px-3 py-2 rounded-xl bg-katInk text-white font-monoTech text-xs font-bold cursor-pointer">Unlock</button>
+            </form>
+            <p class="puzzle-feedback hidden text-[11px] font-bold text-katRose" role="status"></p>
+          </div>
+          <button type="button" data-song="Debut" class="song-pill puzzle-unlocked-view hidden w-full h-full min-h-[116px] flex-col justify-between p-2 rounded-xl bg-gradient-to-br from-katLavender/80 via-white to-katPink/50 text-left cursor-pointer">
+            <div class="flex items-center justify-between w-full">
+              <span class="font-monoTech text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-katMint border border-katInk text-katInk">CARD UNLOCKED ✓</span>
+              <span class="song-check text-xs font-monoTech font-bold px-2 py-0.5 rounded bg-katLavender text-katInk">PICK</span>
+            </div>
+            <div class="mt-2">
+              <div class="text-base font-extrabold text-katInk">💫 Debut</div>
+              <div class="text-[11px] font-semibold text-katInk/75">Tap card to add to your RSVP!</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Puzzle 3 -> Gameboy -->
+        <div data-song="Gameboy" data-answer="gameboy" class="song-puzzle-card rounded-2xl bg-white border-2 border-katInk p-3.5 shadow-[0_3px_0_#14111F] transition-all">
+          <div class="puzzle-locked-view space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-monoTech text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-katLavender border border-katInk/30 text-katInk">QUESTION 03 • CARD HIDDEN</span>
+              <span class="text-[11px] font-monoTech font-bold text-katRose">7 LETTERS</span>
+            </div>
+            <p class="text-xs font-bold text-katInk leading-snug">Which cool retro pocket gaming gadget shares its name with a fun KATSEYE song? (One word!)</p>
+            <form class="puzzle-guess-form flex gap-1.5 pt-0.5">
+              <input type="text" placeholder="Type your answer..." aria-label="Answer question 3 to unlock Gameboy song card" class="puzzle-input w-full min-w-0 px-2.5 py-2 rounded-xl bg-katPearl border-2 border-katInk text-xs font-bold text-katInk placeholder:text-katInk/40 focus:outline-none focus:ring-2 focus:ring-katPurple" />
+              <button type="submit" class="pop-btn shrink-0 px-3 py-2 rounded-xl bg-katInk text-white font-monoTech text-xs font-bold cursor-pointer">Unlock</button>
+            </form>
+            <p class="puzzle-feedback hidden text-[11px] font-bold text-katRose" role="status"></p>
+          </div>
+          <button type="button" data-song="Gameboy" class="song-pill puzzle-unlocked-view hidden w-full h-full min-h-[116px] flex-col justify-between p-2 rounded-xl bg-gradient-to-br from-katLavender/80 via-white to-katPink/50 text-left cursor-pointer">
+            <div class="flex items-center justify-between w-full">
+              <span class="font-monoTech text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-katMint border border-katInk text-katInk">CARD UNLOCKED ✓</span>
+              <span class="song-check text-xs font-monoTech font-bold px-2 py-0.5 rounded bg-katLavender text-katInk">PICK</span>
+            </div>
+            <div class="mt-2">
+              <div class="text-base font-extrabold text-katInk">👾 Gameboy</div>
+              <div class="text-[11px] font-semibold text-katInk/75">Tap card to add to your RSVP!</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Puzzle 4 -> MIA -->
+        <div data-song="MIA" data-answer="mia" class="song-puzzle-card rounded-2xl bg-white border-2 border-katInk p-3.5 shadow-[0_3px_0_#14111F] transition-all">
+          <div class="puzzle-locked-view space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-monoTech text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-katLavender border border-katInk/30 text-katInk">QUESTION 04 • CARD HIDDEN</span>
+              <span class="text-[11px] font-monoTech font-bold text-katRose">3 LETTERS</span>
+            </div>
+            <p class="text-xs font-bold text-katInk leading-snug">What 3-letter KATSEYE song title is also a popular girl's name AND stands for "Missing in Action"?</p>
+            <form class="puzzle-guess-form flex gap-1.5 pt-0.5">
+              <input type="text" placeholder="Type your answer..." aria-label="Answer question 4 to unlock MIA song card" class="puzzle-input w-full min-w-0 px-2.5 py-2 rounded-xl bg-katPearl border-2 border-katInk text-xs font-bold text-katInk placeholder:text-katInk/40 focus:outline-none focus:ring-2 focus:ring-katPurple" />
+              <button type="submit" class="pop-btn shrink-0 px-3 py-2 rounded-xl bg-katInk text-white font-monoTech text-xs font-bold cursor-pointer">Unlock</button>
+            </form>
+            <p class="puzzle-feedback hidden text-[11px] font-bold text-katRose" role="status"></p>
+          </div>
+          <button type="button" data-song="MIA" class="song-pill puzzle-unlocked-view hidden w-full h-full min-h-[116px] flex-col justify-between p-2 rounded-xl bg-gradient-to-br from-katLavender/80 via-white to-katPink/50 text-left cursor-pointer">
+            <div class="flex items-center justify-between w-full">
+              <span class="font-monoTech text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-katMint border border-katInk text-katInk">CARD UNLOCKED ✓</span>
+              <span class="song-check text-xs font-monoTech font-bold px-2 py-0.5 rounded bg-katLavender text-katInk">PICK</span>
+            </div>
+            <div class="mt-2">
+              <div class="text-base font-extrabold text-katInk">💖 MIA</div>
+              <div class="text-[11px] font-semibold text-katInk/75">Tap card to add to your RSVP!</div>
+            </div>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. LOCATION & CALENDAR CARD
+    ========================================================= -->
+    <section class="glass-card border-2 border-katInk rounded-[28px] p-5 sm:p-6 shadow-[0_6px_0_#14111F]">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="font-monoTech text-[11px] font-bold uppercase tracking-widest text-katRose">LOCATION</span>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-katInk tracking-tight mt-0.5">Malad West</h2>
+          <!-- TODO: add the exact venue / building name here for guests, e.g. "The Art Loft, Linking Road" -->
+          <p class="text-xs text-katInk/70 font-semibold mt-0.5">Mumbai • Exact venue shared on RSVP</p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-katLavender/80 border border-katInk/40 font-monoTech text-[10px] font-bold uppercase tracking-wider text-katInk">MUMBAI • IST</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+        <!-- TODO: paste the exact venue into the maps query for precise directions -->
+        <a href="https://www.google.com/maps/search/?api=1&query=Malad+West+Mumbai" target="_blank" rel="noopener noreferrer" class="pop-btn flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-katLavender hover:bg-katPurple/30 border-2 border-katInk font-extrabold text-xs sm:text-sm text-katInk text-center">
+          <span>📍 Open in Google Maps</span>
+        </a>
+        <button type="button" id="download-ics-btn" class="pop-btn flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-white hover:bg-katPink/30 border-2 border-katInk font-extrabold text-xs sm:text-sm text-katInk text-center cursor-pointer">
+          <span>📅 Add to Calendar (.ics)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. INTERACTIVE RSVP SECTION (WHATSAPP + COPY FALLBACK)
+    ========================================================= -->
+    <section id="rsvp-section" class="holo-foil p-1.5 rounded-[30px] border-2 border-katInk shadow-[0_7px_0_#14111F] scroll-mt-4">
+      <div class="glass-card rounded-[24px] border-2 border-katInk p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="font-monoTech text-[11px] font-bold uppercase tracking-widest text-katRose">GUEST LIST CHECK-IN</span>
+            <h2 class="font-display text-2xl font-extrabold text-katInk tracking-tight">VIP RSVP</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-white/90 border border-katInk text-xs font-extrabold text-katInk">RSVP to Rachna Rai: +91 98339 26842</span>
+        </div>
+
+        <div class="space-y-3.5 mt-4">
+          <!-- Guest / Kid's Name -->
+          <div>
+            <label for="guest-name" class="block text-xs font-extrabold uppercase tracking-wider text-katInk mb-1">Guest / Kid's Name</label>
+            <input id="guest-name" type="text" placeholder="e.g., Aarav Sharma" autocomplete="name" class="w-full px-3.5 py-3 rounded-2xl bg-white border-2 border-katInk text-sm font-semibold text-katInk placeholder:text-katInk/40 focus:outline-none focus:ring-2 focus:ring-katPurple" />
+          </div>
+
+          <!-- Attendance Toggle -->
+          <div>
+            <span class="block text-xs font-extrabold uppercase tracking-wider text-katInk mb-1">Will You Join Us?</span>
+            <div class="grid grid-cols-2 gap-2.5" role="group" aria-label="Attendance">
+              <button type="button" id="attend-yes" data-status="Count us in! 🎉" aria-pressed="false" class="attend-btn pop-btn py-3 px-3 rounded-2xl bg-white text-katInk border-2 border-katInk font-extrabold text-xs sm:text-sm cursor-pointer">Count us in! 🎉</button>
+              <button type="button" id="attend-no" data-status="Can't make it 💌" aria-pressed="false" class="attend-btn pop-btn py-3 px-3 rounded-2xl bg-white text-katInk border-2 border-katInk font-extrabold text-xs sm:text-sm cursor-pointer">Can't make it 💌</button>
+            </div>
+          </div>
+
+          <!-- CONCERT VIP PASS -->
+          <div id="concert-vip-pass-wrapper" class="hidden pt-1">
+            <div id="concert-pass-loader" class="hidden items-center justify-center gap-2.5 py-4 px-4 rounded-2xl bg-white border-2 border-katInk shadow-[0_3px_0_#14111F]">
+              <span class="pass-spinner shrink-0" aria-hidden="true"></span>
+              <span class="font-monoTech text-xs font-bold text-katInk">Generating KATSEYE VIP Pass...</span>
+            </div>
+
+            <div id="concert-pass-frame" class="hidden p-1 rounded-2xl bg-gradient-to-r from-katPink via-katLavender to-sky-200 border-2 border-katInk shadow-[0_4px_0_#14111F] relative overflow-hidden">
+              <div class="pass-flash-overlay" aria-hidden="true"></div>
+              <div class="bg-katPearl rounded-xl border border-katInk/30 p-3.5 sm:p-4 relative">
+                <div class="flex items-center justify-between gap-2 pb-2 border-b border-dashed border-katInk/25">
+                  <span class="font-monoTech text-[10px] font-extrabold uppercase tracking-wider text-katRose">✦ KATSEYE VIP PASS</span>
+                  <span class="font-monoTech text-[10px] font-bold px-2 py-0.5 rounded-full bg-katInk text-white">ALL ACCESS</span>
+                </div>
+                <div class="mt-2.5 flex items-center justify-between gap-3">
+                  <div class="min-w-0 flex-1">
+                    <div class="font-monoTech text-[9px] font-bold uppercase tracking-wider text-katInk/60">GUEST PASS</div>
+                    <div id="concert-pass-guest-name" class="font-display text-lg sm:text-xl font-extrabold text-katInk break-words leading-tight mt-0.5">VIP GUEST</div>
+                    <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+                      <span id="concert-pass-status" class="inline-flex items-center px-2 py-0.5 rounded-full bg-katMint border border-katInk/20 font-monoTech text-[10px] font-bold text-katInk">Count us in! 🎉</span>
+                      <span class="font-monoTech text-[10px] font-semibold text-katInk/75">Anayna (10)</span>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0 bg-white border border-katInk/25 rounded-xl px-2.5 py-1.5">
+                    <div class="font-monoTech text-[9px] font-bold uppercase text-katInk/55">PASS #</div>
+                    <div id="concert-pass-serial" class="font-monoTech text-[11px] font-extrabold text-katInk">KTS-10</div>
+                    <div id="concert-pass-zone" class="font-monoTech text-[9px] font-bold text-katRose mt-0.5">MALAD WEST</div>
+                  </div>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-katInk/15 flex items-center justify-between gap-2 font-monoTech text-[10px] font-bold text-katInk/80">
+                  <span>23 DEC 2026</span>
+                  <span>11 AM – 2 PM</span>
+                  <span>MALAD WEST</span>
+                </div>
+                <div class="mt-3 pt-2 border-t border-dashed border-katInk/20 flex items-center justify-between gap-2">
+                  <span id="download-pass-hint" class="font-monoTech text-[10px] font-semibold text-katInk/65">Save your backstage ticket</span>
+                  <button type="button" id="download-vip-pass-btn" class="pop-btn px-3 py-1.5 rounded-xl bg-katLavender hover:bg-katPink/50 border-2 border-katInk font-monoTech text-[10px] font-extrabold text-katInk cursor-pointer">⬇ Download Pass</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Note -->
+          <div>
+            <label for="guest-note" class="block text-xs font-extrabold uppercase tracking-wider text-katInk mb-1">Optional Note (Allergies / Accompanying Parent)</label>
+            <input id="guest-note" type="text" placeholder="e.g., 1 kid + 1 parent, no nut allergies" class="w-full px-3.5 py-3 rounded-2xl bg-white border-2 border-katInk text-sm font-semibold text-katInk placeholder:text-katInk/40 focus:outline-none focus:ring-2 focus:ring-katPurple" />
+          </div>
+
+          <!-- Selected Song Pill Indicator -->
+          <div id="selected-song-banner" class="hidden items-center justify-between px-3.5 py-2 rounded-xl bg-katLavender/80 border border-katInk text-xs font-bold text-katInk">
+            <span>🎶 KATSEYE Track Included: <strong id="selected-song-name" class="text-katRose"></strong></span>
+            <button type="button" id="clear-song" class="underline text-katInk/70 hover:text-katInk ml-2">Clear</button>
+          </div>
+
+          <!-- Validation message -->
+          <p id="rsvp-validation" class="hidden text-xs font-bold text-katRose" role="alert"></p>
+
+          <!-- WhatsApp + Copy -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-1">
+            <a id="whatsappLink" href="https://wa.me/919833926842" target="_blank" rel="noopener noreferrer" class="pop-btn sm:col-span-7 flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-katInk font-extrabold text-sm border-2 border-katInk text-center cursor-pointer">
+              <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.188-1.359a9.926 9.926 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969 0-2.664-1.037-5.168-2.922-7.053A9.903 9.903 0 0 0 12.031 2zm5.822 14.281c-.246.693-1.432 1.326-1.984 1.408-.508.076-1.15.108-1.855-.115-.428-.136-.977-.318-1.682-.623-2.961-1.279-4.895-4.26-5.043-4.457-.148-.197-1.205-1.602-1.205-3.057 0-1.455.762-2.17 1.033-2.467.271-.297.592-.371.789-.371.197 0 .395.002.568.01.182.009.426-.069.666.508.246.592.838 2.045.912 2.193.074.148.123.321.025.518-.099.197-.148.321-.296.493-.148.173-.312.386-.445.518-.148.148-.302.309-.13.605.173.296.767 1.265 1.646 2.049 1.131 1.008 2.084 1.321 2.38 1.469.296.148.469.123.642-.074.173-.197.74-.863.938-1.16.197-.296.395-.247.666-.148.271.099 1.727.814 2.023.962.296.148.493.222.567.345.074.124.074.716-.172 1.409z"/>
+              </svg>
+              <span>RSVP on WhatsApp</span>
+            </a>
+            <button type="button" id="copyBtn" class="pop-btn sm:col-span-5 flex items-center justify-center gap-1.5 py-3.5 px-4 rounded-2xl bg-white hover:bg-katLavender/50 text-katInk font-extrabold text-xs sm:text-sm border-2 border-katInk cursor-pointer">
+              <span id="copyBtnLabel">📋 Copy RSVP Text</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center pb-4 pt-1">
+      <p class="font-monoTech text-[11px] font-bold tracking-wider uppercase text-katInk/60">
+        ANAYNA'S 10TH • KATSEYE VIP EXPERIENCE • ANIKETSHETTY.COM/RSVP
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* =========================================================
+         0. PORTRAIT REFERENCE FALLBACK CHAIN
+         Tries anayna.jpg -> anayna.png -> anayna.webp -> inline monogram.
+      ========================================================= */
+      const portraitImg = document.getElementById('anayna-portrait');
+      if (portraitImg) {
+        const inlineMonogramSvg =
+          'data:image/svg+xml;utf8,' +
+          encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
+              '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+                '<stop offset="0%" stop-color="#EFE6FF"/><stop offset="100%" stop-color="#F9B8D9"/>' +
+              '</linearGradient></defs>' +
+              '<rect width="200" height="200" fill="url(#g)"/>' +
+              '<circle cx="100" cy="100" r="82" fill="none" stroke="#14111F" stroke-width="3" stroke-dasharray="6 6"/>' +
+              '<text x="100" y="96" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="38" fill="#14111F">A · 10</text>' +
+              '<text x="100" y="128" text-anchor="middle" font-family="monospace" font-weight="700" font-size="13" letter-spacing="3" fill="#D63E88">VIP STAR</text>' +
+            '</svg>'
+          );
+        const sources = ['anayna.png', 'anayna.webp'];
+        let idx = 0;
+        portraitImg.addEventListener('error', function handleImgError() {
+          if (idx < sources.length) {
+            portraitImg.src = sources[idx++];
+          } else {
+            portraitImg.removeEventListener('error', handleImgError);
+            portraitImg.src = inlineMonogramSvg;
+          }
+        });
+      }
+
+      /* =========================================================
+         1. PERSONALISED CONCERT VIP PASS SYNC
+      ========================================================= */
+      const concertPassWrapper = document.getElementById('concert-vip-pass-wrapper');
+      const concertPassLoader = document.getElementById('concert-pass-loader');
+      const concertPassFrame = document.getElementById('concert-pass-frame');
+      const concertPassGuestName = document.getElementById('concert-pass-guest-name');
+      const concertPassStatus = document.getElementById('concert-pass-status');
+      const concertPassZone = document.getElementById('concert-pass-zone');
+      const concertPassSerial = document.getElementById('concert-pass-serial');
+      const downloadVipPassBtn = document.getElementById('download-vip-pass-btn');
+      const downloadPassHint = document.getElementById('download-pass-hint');
+      const orbLeft = document.getElementById('ambient-orb-left');
+      const orbRight = document.getElementById('ambient-orb-right');
+      let passRevealTimer = null;
+      let passShown = false;
+
+      if (!prefersReducedMotion && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+        window.addEventListener('pointermove', function (e) {
+          const nx = (e.clientX / window.innerWidth - 0.5) * 24;
+          const ny = (e.clientY / window.innerHeight - 0.5) * 24;
+          if (orbLeft) orbLeft.style.transform = 'translate3d(' + (-nx) + 'px,' + (-ny) + 'px,0)';
+          if (orbRight) orbRight.style.transform = 'translate3d(' + nx + 'px,' + ny + 'px,0)';
+        });
+      }
+
+      function computePassSerial(nameStr) {
+        const clean = String(nameStr || '').trim().toUpperCase();
+        if (!clean) return 'KTS-10';
+        let hash = 0;
+        for (let i = 0; i < clean.length; i++) {
+          hash = (hash * 31 + clean.charCodeAt(i)) % 900;
+        }
+        return 'KTS-' + String(100 + hash);
+      }
+
+      function triggerPassFlash() {
+        if (!concertPassFrame || prefersReducedMotion) return;
+        concertPassFrame.classList.remove('pass-flash-active');
+        void concertPassFrame.offsetWidth;
+        concertPassFrame.classList.add('pass-flash-active');
+        spawnStarBurst(concertPassFrame);
+      }
+
+      function downloadConcertVipPass(rsvpState) {
+        const guestName = (rsvpState && rsvpState.name && rsvpState.name.trim())
+          ? rsvpState.name.trim().toUpperCase() : 'VIP GUEST';
+        const trackLabel = (rsvpState && rsvpState.song) ? rsvpState.song.toUpperCase() : 'MALAD WEST';
+        const serial = computePassSerial(rsvpState && rsvpState.name);
+
+        function escapeXml(str) {
+          return String(str).replace(/[<>&'"]/g, function (c) {
+            switch (c) {
+              case '<': return '&lt;';
+              case '>': return '&gt;';
+              case '&': return '&amp;';
+              case "'": return '&apos;';
+              case '"': return '&quot;';
+              default: return c;
+            }
+          });
+        }
+
+        const svgMarkup =
+          '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="460" viewBox="0 0 840 460">' +
+            '<defs><linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">' +
+              '<stop offset="0%" stop-color="#F9B8D9"/><stop offset="50%" stop-color="#EFE6FF"/><stop offset="100%" stop-color="#BAE6FD"/>' +
+            '</linearGradient></defs>' +
+            '<rect width="840" height="460" rx="34" fill="url(#bgGrad)"/>' +
+            '<rect x="20" y="20" width="800" height="420" rx="26" fill="#FCF9FF" stroke="#14111F" stroke-width="5"/>' +
+            '<rect x="44" y="42" width="210" height="34" rx="17" fill="#14111F"/>' +
+            '<text x="149" y="64" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="14" letter-spacing="2" fill="#FFFFFF">KATSEYE VIP PASS</text>' +
+            '<rect x="636" y="42" width="160" height="34" rx="17" fill="#CCF7E5" stroke="#14111F" stroke-width="2.5"/>' +
+            '<text x="716" y="64" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="13" letter-spacing="1.5" fill="#14111F">ALL ACCESS</text>' +
+            '<text x="48" y="128" font-family="sans-serif" font-weight="700" font-size="15" letter-spacing="2.5" fill="#6B647A">BACKSTAGE GUEST</text>' +
+            '<text x="48" y="182" font-family="sans-serif" font-weight="800" font-size="48" fill="#14111F">' + escapeXml(guestName) + '</text>' +
+            '<text x="48" y="226" font-family="sans-serif" font-weight="700" font-size="20" fill="#D63E88">ANAYNA TURNS 10 • SOFT IS STRONG EDITION</text>' +
+            '<rect x="596" y="108" width="200" height="126" rx="18" fill="#FFFFFF" stroke="#14111F" stroke-width="3"/>' +
+            '<text x="696" y="138" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="13" fill="#6B647A">PASS NO.</text>' +
+            '<text x="696" y="174" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="28" fill="#14111F">' + escapeXml(serial) + '</text>' +
+            '<text x="696" y="208" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="14" fill="#D63E88">' + escapeXml(trackLabel) + '</text>' +
+            '<line x1="44" y1="274" x2="796" y2="274" stroke="#14111F" stroke-width="3" stroke-dasharray="10 10"/>' +
+            '<text x="48" y="325" font-family="sans-serif" font-weight="800" font-size="20" fill="#14111F">WED, 23 DEC 2026</text>' +
+            '<text x="420" y="325" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="20" fill="#14111F">11:00 AM – 2:00 PM</text>' +
+            '<text x="792" y="325" text-anchor="end" font-family="sans-serif" font-weight="800" font-size="20" fill="#14111F">MALAD WEST</text>' +
+            '<text x="48" y="392" font-family="sans-serif" font-weight="700" font-size="15" fill="#14111F">RSVP: Rachna Rai (+91 98339 26842)</text>' +
+            '<text x="792" y="392" text-anchor="end" font-family="sans-serif" font-weight="800" font-size="15" fill="#D63E88">COUNT US IN ✓</text>' +
+          '</svg>';
+
+        function triggerDownloadFromUrl(hrefUrl, fileName) {
+          const link = document.createElement('a');
+          link.href = hrefUrl;
+          link.download = fileName;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        }
+
+        const safeFileBase = guestName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'vip-guest';
+        const svgBlob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+        const svgUrl = URL.createObjectURL(svgBlob);
+
+        const img = new Image();
+        img.onload = function () {
+          try {
+            const canvas = document.createElement('canvas');
+            canvas.width = 840;
+            canvas.height = 460;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0);
+            const pngUrl = canvas.toDataURL('image/png');
+            triggerDownloadFromUrl(pngUrl, 'KATSEYE-VIP-Pass-' + safeFileBase + '.png');
+          } catch (err) {
+            triggerDownloadFromUrl(svgUrl, 'KATSEYE-VIP-Pass-' + safeFileBase + '.svg');
+          }
+          setTimeout(function () { URL.revokeObjectURL(svgUrl); }, 1200);
+        };
+        img.onerror = function () {
+          triggerDownloadFromUrl(svgUrl, 'KATSEYE-VIP-Pass-' + safeFileBase + '.svg');
+          setTimeout(function () { URL.revokeObjectURL(svgUrl); }, 1200);
+        };
+        img.src = svgUrl;
+
+        if (downloadPassHint) {
+          downloadPassHint.textContent = '✓ VIP Pass downloaded!';
+          setTimeout(function () {
+            if (downloadPassHint) downloadPassHint.textContent = 'Save your backstage ticket';
+          }, 2400);
+        }
+      }
+
+      if (downloadVipPassBtn) {
+        downloadVipPassBtn.addEventListener('click', function () {
+          downloadConcertVipPass(state);
+          spawnStarBurst(downloadVipPassBtn);
+        });
+      }
+
+      function syncConcertVipPass(rsvpState) {
+        const hasName = Boolean(rsvpState && rsvpState.name && rsvpState.name.trim());
+        const isAttending = Boolean(rsvpState && rsvpState.status && rsvpState.status.indexOf('Count us in') !== -1);
+        const shouldShowPass = hasName && isAttending;
+
+        if (concertPassGuestName && hasName) concertPassGuestName.textContent = rsvpState.name.trim().toUpperCase();
+        if (concertPassSerial) concertPassSerial.textContent = computePassSerial(rsvpState && rsvpState.name);
+        if (concertPassStatus && rsvpState && rsvpState.status) concertPassStatus.textContent = rsvpState.status;
+        if (concertPassZone) concertPassZone.textContent = rsvpState && rsvpState.song ? rsvpState.song.toUpperCase() : 'MALAD WEST';
+
+        if (!concertPassWrapper || !concertPassLoader || !concertPassFrame) return;
+
+        if (shouldShowPass) {
+          concertPassWrapper.classList.remove('hidden');
+          if (!passShown && !passRevealTimer) {
+            concertPassLoader.classList.remove('hidden');
+            concertPassLoader.classList.add('flex');
+            concertPassFrame.classList.add('hidden');
+            passRevealTimer = setTimeout(function () {
+              passRevealTimer = null;
+              passShown = true;
+              concertPassLoader.classList.add('hidden');
+              concertPassLoader.classList.remove('flex');
+              concertPassFrame.classList.remove('hidden');
+              concertPassFrame.classList.add('card-reveal-anim');
+              triggerPassFlash();
+            }, prefersReducedMotion ? 0 : 550);
+          } else if (passShown) {
+            concertPassLoader.classList.add('hidden');
+            concertPassLoader.classList.remove('flex');
+            concertPassFrame.classList.remove('hidden');
+          }
+        } else {
+          if (passRevealTimer) { clearTimeout(passRevealTimer); passRevealTimer = null; }
+          passShown = false;
+          concertPassWrapper.classList.add('hidden');
+          concertPassLoader.classList.add('hidden');
+          concertPassLoader.classList.remove('flex');
+          concertPassFrame.classList.add('hidden');
+          concertPassFrame.classList.remove('card-reveal-anim');
+        }
+      }
+
+      /* =========================================================
+         2. LIVE COUNTDOWN TIMER (Wed, Dec 23, 2026 at 11:00 AM IST)
+      ========================================================= */
+      const targetTimestamp = new Date('2026-12-23T11:00:00+05:30').getTime();
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMins = document.getElementById('cd-mins');
+      const elSecs = document.getElementById('cd-secs');
+      const countdownGrid = document.getElementById('countdown-grid');
+      const countdownLive = document.getElementById('countdown-live');
+      let countdownInterval = null;
+
+      function pad2(num) { return String(Math.max(0, num)).padStart(2, '0'); }
+
+      function updateCountdown() {
+        const diff = targetTimestamp - Date.now();
+        if (diff <= 0) {
+          elDays.textContent = '00'; elHours.textContent = '00';
+          elMins.textContent = '00'; elSecs.textContent = '00';
+          if (countdownLive) countdownLive.classList.remove('hidden');
+          if (countdownGrid) countdownGrid.classList.add('opacity-60');
+          if (countdownInterval) clearInterval(countdownInterval);
+          return;
+        }
+        elDays.textContent = pad2(Math.floor(diff / 86400000));
+        elHours.textContent = pad2(Math.floor((diff / 3600000) % 24));
+        elMins.textContent = pad2(Math.floor((diff / 60000) % 60));
+        elSecs.textContent = pad2(Math.floor((diff / 1000) % 60));
+      }
+
+      updateCountdown();
+      countdownInterval = setInterval(updateCountdown, 1000);
+
+      /* =========================================================
+         3. LIGHTWEIGHT DOM STAR BURST ANIMATION
+      ========================================================= */
+      function spawnStarBurst(originEl) {
+        if (prefersReducedMotion || !originEl) return;
+        const rect = originEl.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const glyphs = ['✦', '★', '💖', '✨', '✧'];
+        const colors = ['#D63E88', '#A882F6', '#14111F', '#F59E0B'];
+        for (let i = 0; i < 10; i++) {
+          const star = document.createElement('span');
+          star.className = 'burst-star';
+          star.textContent = glyphs[i % glyphs.length];
+          star.style.left = centerX + 'px';
+          star.style.top = centerY + 'px';
+          star.style.fontSize = (13 + (i % 3) * 4) + 'px';
+          star.style.color = colors[i % colors.length];
+          const angle = (Math.PI * 2 * i) / 10 + (Math.random() * 0.4 - 0.2);
+          const dist = 48 + Math.random() * 44;
+          star.style.setProperty('--dx', Math.round(Math.cos(angle) * dist) + 'px');
+          star.style.setProperty('--dy', Math.round(Math.sin(angle) * dist - 18) + 'px');
+          star.style.setProperty('--rot', Math.round(Math.random() * 240 - 120) + 'deg');
+          document.body.appendChild(star);
+          setTimeout(function () { if (star.parentNode) star.parentNode.removeChild(star); }, 1050);
+        }
+      }
+
+      /* =========================================================
+         4. STATEFUL RSVP SYNC (WhatsApp Link + Song Picker + Copy)
+      ========================================================= */
+      const state = { name: '', status: '', note: '', song: '' };
+
+      const guestNameInput = document.getElementById('guest-name');
+      const guestNoteInput = document.getElementById('guest-note');
+      const whatsappLink = document.getElementById('whatsappLink');
+      const puzzleCards = document.querySelectorAll('.song-puzzle-card');
+      const songButtons = document.querySelectorAll('.song-pill');
+      const revealAllBtn = document.getElementById('reveal-all-cards-btn');
+      const puzzleProgressEl = document.getElementById('puzzle-progress');
+      const selectedSongBanner = document.getElementById('selected-song-banner');
+      const selectedSongName = document.getElementById('selected-song-name');
+      const clearSongBtn = document.getElementById('clear-song');
+      const attendButtons = document.querySelectorAll('.attend-btn');
+      const validationMsg = document.getElementById('rsvp-validation');
+
+      let unlockedCount = 0;
+
+      function refreshPuzzleProgress() {
+        const total = puzzleCards.length;
+        unlockedCount = Array.from(puzzleCards).filter(function (card) {
+          return card.dataset.unlocked === 'true';
+        }).length;
+        if (puzzleProgressEl) puzzleProgressEl.textContent = unlockedCount + '/' + total + ' Unlocked';
+        if (revealAllBtn) {
+          if (unlockedCount === total) {
+            revealAllBtn.textContent = '✓ All Revealed';
+            revealAllBtn.classList.remove('bg-katPink/60', 'hover:bg-katPink');
+            revealAllBtn.classList.add('bg-katMint');
+          } else {
+            revealAllBtn.textContent = '🔓 Reveal All Cards';
+          }
+        }
+      }
+
+      function unlockPuzzleCard(card, triggerStarBurst) {
+        if (!card || card.dataset.unlocked === 'true') return;
+        card.dataset.unlocked = 'true';
+        const lockedView = card.querySelector('.puzzle-locked-view');
+        const unlockedView = card.querySelector('.puzzle-unlocked-view');
+        if (lockedView) lockedView.classList.add('hidden');
+        if (unlockedView) {
+          unlockedView.classList.remove('hidden');
+          unlockedView.classList.add('flex', 'card-reveal-anim');
+        }
+        card.classList.remove('bg-white');
+        card.classList.add('bg-gradient-to-br', 'from-katLavender/60', 'via-white', 'to-katPink/35');
+        if (triggerStarBurst) spawnStarBurst(card);
+        refreshPuzzleProgress();
+      }
+
+      puzzleCards.forEach(function (card) {
+        const form = card.querySelector('.puzzle-guess-form');
+        const input = card.querySelector('.puzzle-input');
+        const feedback = card.querySelector('.puzzle-feedback');
+        const expectedAnswer = (card.getAttribute('data-answer') || '').trim().toLowerCase();
+        if (!form || !input) return;
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const guess = input.value.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+          const cleanExpected = expectedAnswer.replace(/[^a-z0-9]/g, '');
+          if (guess && guess === cleanExpected) {
+            if (feedback) { feedback.classList.add('hidden'); feedback.textContent = ''; }
+            unlockPuzzleCard(card, true);
+          } else {
+            if (!prefersReducedMotion) {
+              card.classList.remove('puzzle-shake');
+              void card.offsetWidth;
+              card.classList.add('puzzle-shake');
+            }
+            if (feedback) {
+              feedback.textContent = 'Almost! Try another guess or tap "Reveal All Cards".';
+              feedback.classList.remove('hidden');
+            }
+          }
+        });
+      });
+
+      if (revealAllBtn) {
+        revealAllBtn.addEventListener('click', function () {
+          puzzleCards.forEach(function (card) { unlockPuzzleCard(card, false); });
+          spawnStarBurst(revealAllBtn);
+        });
+      }
+
+      function buildRsvpText() {
+        const guestLabel = state.name.trim() ? state.name.trim() : 'A VIP Guest';
+        const statusLabel = state.status ? state.status : 'Awaiting selection';
+        const lines = [
+          "Hi Rachna! ✨ RSVP for Anayna's 10th Birthday KATSEYE VIP Party (Wed, 23 Dec, 11:00 AM – 2:00 PM in Malad West):",
+          '• Guest: ' + guestLabel,
+          '• Status: ' + statusLabel
+        ];
+        if (state.song) lines.push('• KATSEYE Song Request: ' + state.song + ' 🎶');
+        if (state.note.trim()) lines.push('• Note: ' + state.note.trim());
+        if (state.name.trim() && state.status.indexOf('Count us in') !== -1) {
+          lines.push('• VIP Pass: Downloaded to attach 🎟️');
+        }
+        return lines.join('\n');
+      }
+
+      function syncWhatsAppHref() {
+        if (!whatsappLink) return;
+        whatsappLink.href = 'https://wa.me/919833926842?text=' + encodeURIComponent(buildRsvpText());
+      }
+
+      function clearValidation() {
+        if (validationMsg) { validationMsg.classList.add('hidden'); validationMsg.textContent = ''; }
+        if (guestNameInput) guestNameInput.classList.remove('field-nudge');
+        attendButtons.forEach(function (b) { b.classList.remove('field-nudge'); });
+      }
+
+      // Returns true when the RSVP has the minimum info to send.
+      function validateRsvp() {
+        if (!state.name.trim()) {
+          if (validationMsg) {
+            validationMsg.textContent = 'Please add the guest’s name first.';
+            validationMsg.classList.remove('hidden');
+          }
+          if (guestNameInput) { guestNameInput.classList.add('field-nudge'); guestNameInput.focus(); }
+          return false;
+        }
+        if (!state.status) {
+          if (validationMsg) {
+            validationMsg.textContent = 'Let us know if you can join us.';
+            validationMsg.classList.remove('hidden');
+          }
+          attendButtons.forEach(function (b) { b.classList.add('field-nudge'); });
+          return false;
+        }
+        clearValidation();
+        return true;
+      }
+
+      if (whatsappLink) {
+        whatsappLink.addEventListener('click', function (e) {
+          if (!validateRsvp()) { e.preventDefault(); return; }
+          syncWhatsAppHref();
+          if (state.name.trim() && state.status.indexOf('Count us in') !== -1) {
+            downloadConcertVipPass(state);
+          }
+        });
+      }
+
+      if (guestNameInput) {
+        guestNameInput.addEventListener('input', function (e) {
+          state.name = e.target.value;
+          if (state.name.trim()) clearValidation();
+          syncConcertVipPass(state);
+          syncWhatsAppHref();
+        });
+      }
+
+      if (guestNoteInput) {
+        guestNoteInput.addEventListener('input', function (e) {
+          state.note = e.target.value;
+          syncWhatsAppHref();
+        });
+      }
+
+      attendButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.status = btn.getAttribute('data-status');
+          attendButtons.forEach(function (b) {
+            const isSelected = b === btn;
+            b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            b.classList.toggle('bg-katInk', isSelected);
+            b.classList.toggle('text-white', isSelected);
+            b.classList.toggle('bg-white', !isSelected);
+            b.classList.toggle('text-katInk', !isSelected);
+          });
+          clearValidation();
+          syncConcertVipPass(state);
+          if (state.name.trim() && state.status.indexOf('Count us in') !== -1 && passShown) triggerPassFlash();
+          syncWhatsAppHref();
+        });
+      });
+
+      function updateSongUI() {
+        songButtons.forEach(function (btn) {
+          const song = btn.getAttribute('data-song');
+          const badge = btn.querySelector('.song-check');
+          const active = state.song === song;
+          btn.classList.toggle('text-katRose', active);
+          if (badge) {
+            badge.textContent = active ? 'ADDED ✓' : 'PICK';
+            badge.classList.toggle('bg-katInk', active);
+            badge.classList.toggle('text-white', active);
+            badge.classList.toggle('bg-katLavender', !active);
+            badge.classList.toggle('text-katInk', !active);
+          }
+        });
+        puzzleCards.forEach(function (card) {
+          const song = card.getAttribute('data-song');
+          const isSelectedCard = state.song === song;
+          card.classList.toggle('ring-2', isSelectedCard);
+          card.classList.toggle('ring-katRose', isSelectedCard);
+        });
+        if (state.song) {
+          selectedSongName.textContent = state.song;
+          selectedSongBanner.classList.remove('hidden');
+          selectedSongBanner.classList.add('flex');
+        } else {
+          selectedSongBanner.classList.add('hidden');
+          selectedSongBanner.classList.remove('flex');
+        }
+        syncConcertVipPass(state);
+        syncWhatsAppHref();
+      }
+
+      songButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const clickedSong = btn.getAttribute('data-song');
+          state.song = state.song === clickedSong ? '' : clickedSong;
+          updateSongUI();
+          if (state.song) spawnStarBurst(btn);
+        });
+      });
+
+      if (clearSongBtn) {
+        clearSongBtn.addEventListener('click', function () {
+          state.song = '';
+          updateSongUI();
+        });
+      }
+
+      // Initialize live pass & href on load
+      syncConcertVipPass(state);
+      syncWhatsAppHref();
+
+      /* =========================================================
+         5. COPY RSVP TEXT FALLBACK
+      ========================================================= */
+      const copyBtn = document.getElementById('copyBtn');
+      const copyBtnLabel = document.getElementById('copyBtnLabel');
+      let copyTimer = null;
+
+      function markCopiedSuccess() {
+        copyBtnLabel.textContent = '✓ Copied!';
+        copyBtn.classList.remove('bg-white');
+        copyBtn.classList.add('bg-katMint');
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () {
+          copyBtnLabel.textContent = '📋 Copy RSVP Text';
+          copyBtn.classList.remove('bg-katMint');
+          copyBtn.classList.add('bg-white');
+        }, 2500);
+      }
+
+      function fallbackTextareaCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        document.body.removeChild(ta);
+        if (ok) markCopiedSuccess();
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          const text = buildRsvpText();
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(text).then(markCopiedSuccess, function () { fallbackTextareaCopy(text); });
+          } else {
+            fallbackTextareaCopy(text);
+          }
+        });
+      }
+
+      /* =========================================================
+         6. ONE-TAP .ICS CALENDAR FILE DOWNLOAD
+      ========================================================= */
+      const downloadIcsBtn = document.getElementById('download-ics-btn');
+      if (downloadIcsBtn) {
+        downloadIcsBtn.addEventListener('click', function () {
+          const icsLines = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Anayna10thBirthday//KATSEYEVIP//EN',
+            'CALSCALE:GREGORIAN',
+            'BEGIN:VEVENT',
+            'UID:anayna-10th-katseye-20261223@aniketshetty.com',
+            'DTSTAMP:20261128T150000Z',
+            'DTSTART:20261223T053000Z',
+            'DTEND:20261223T083000Z',
+            "SUMMARY:Anayna's 10th Birthday - KATSEYE VIP Party",
+            'LOCATION:Malad West, Mumbai',
+            'DESCRIPTION:1.5-Hour Art Workshop (Candle Making & Texture Painting) followed by Lunch, Cake & KATSEYE Beats! RSVP to Rachna Rai: +91 98339 26842',
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ];
+          const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'Anayna-10th-Birthday-KATSEYE.ics';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
