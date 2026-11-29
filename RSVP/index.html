@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Anayna Turns 10 • KATSEYE VIP Backstage Pass</title>
   <meta name="description" content="You're invited to Anayna's 10th Birthday KATSEYE VIP Party — Wed, 23 Dec 2026, 11 AM–2 PM, Malad West, Mumbai. Check in to get your VIP pass." />
-  <meta name="theme-color" content="#14111F" />
+  <meta name="theme-color" content="#F0E6FF" />
 
   <!-- Open Graph / rich link preview -->
   <meta property="og:type" content="website" />
@@ -184,13 +184,38 @@
 
     button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #D63E88; outline-offset: 2px; }
 
+    /* ---- Grand pass embellishments ---- */
+    .bulb-frame {
+      position: absolute; inset: 0; border-radius: inherit; padding: 7px; pointer-events: none;
+      background: radial-gradient(circle at center, #FFF3B0 0 2px, rgba(255,243,176,0) 2.7px) 0 0 / 19px 19px;
+      filter: drop-shadow(0 0 3px rgba(255,214,110,0.95));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+      animation: bulbGlow 1.5s ease-in-out infinite alternate;
+    }
+    @keyframes bulbGlow { from { opacity: 0.5; } to { opacity: 1; } }
+    .pass-rays {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0.55;
+      background: repeating-conic-gradient(from 0deg at 50% 4%, rgba(214,62,136,0.09) 0deg 5deg, rgba(168,130,246,0.03) 5deg 10deg, transparent 10deg 14deg);
+      -webkit-mask: radial-gradient(130% 95% at 50% 4%, #000 18%, transparent 78%);
+      mask: radial-gradient(130% 95% at 50% 4%, #000 18%, transparent 78%);
+    }
+    .holo-seal { background: conic-gradient(from 0deg, #f5d0fe, #bae6fd, #ccf7e5, #fde68a, #f9b8d9, #f5d0fe); animation: holoSpin 7s linear infinite; }
+    @keyframes holoSpin { to { transform: rotate(360deg); } }
+    .balloon { position: fixed; z-index: -4; pointer-events: none; width: 44px; height: 56px; border-radius: 50% 50% 48% 48%; opacity: 0.5; animation: balloonBob 6.5s ease-in-out infinite; }
+    .balloon::after { content: ''; position: absolute; left: 50%; bottom: -12px; width: 1px; height: 16px; background: rgba(20,17,31,0.25); transform: translateX(-50%); }
+    @keyframes balloonBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+
     /* ---- Check-in gate ---- */
     #gate {
       position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center;
       padding: max(20px, env(safe-area-inset-top,0px)) max(20px, env(safe-area-inset-right,0px)) max(20px, env(safe-area-inset-bottom,0px)) max(20px, env(safe-area-inset-left,0px));
       background:
-        radial-gradient(60% 50% at 50% 8%, rgba(249,184,217,0.55), transparent 60%),
-        linear-gradient(160deg, #2a2140 0%, #4b2f63 42%, #7b3f73 100%);
+        radial-gradient(50% 42% at 18% 12%, rgba(249,184,217,0.95), transparent 60%),
+        radial-gradient(55% 45% at 84% 16%, rgba(168,130,246,0.6), transparent 62%),
+        radial-gradient(60% 48% at 50% 102%, rgba(186,230,253,0.9), transparent 60%),
+        radial-gradient(48% 48% at 88% 86%, rgba(204,247,229,0.9), transparent 60%),
+        linear-gradient(160deg, #FFE8F3 0%, #F2E7FF 46%, #E4F6FF 100%);
       transition: opacity 0.6s ease, transform 0.6s ease;
     }
     #gate.gate-dismiss { opacity: 0; transform: scale(1.04); pointer-events: none; }
@@ -208,7 +233,9 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .aurora, .holo-foil, .pass-holo-edge, .gate-float, .lanyard-drop, .ticker-track, .eq span,
-      .card-reveal-anim, .stamp-in, .puzzle-shake, .pass-spinner, #flash { animation: none !important; }
+      .card-reveal-anim, .stamp-in, .puzzle-shake, .pass-spinner, #flash,
+      .bulb-frame, .holo-seal, .balloon { animation: none !important; }
+      .balloon { transform: none !important; }
       .pass-3d { transition: none !important; transform: none !important; }
       .pop-btn:hover { transform: none; }
       .flip-inner { transition: none; }
@@ -227,6 +254,10 @@
 
   <div class="aurora" aria-hidden="true"></div>
   <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="balloon" aria-hidden="true" style="left:3%;top:15%;background:radial-gradient(circle at 34% 28%,#fff,#F9B8D9)"></div>
+  <div class="balloon" aria-hidden="true" style="right:5%;top:22%;animation-delay:1.2s;background:radial-gradient(circle at 34% 28%,#fff,#A882F6)"></div>
+  <div class="balloon" aria-hidden="true" style="left:6%;bottom:16%;animation-delay:.6s;background:radial-gradient(circle at 34% 28%,#fff,#BAE6FD)"></div>
+  <div class="balloon" aria-hidden="true" style="right:4%;bottom:11%;animation-delay:1.8s;background:radial-gradient(circle at 34% 28%,#fff,#CCF7E5)"></div>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
   <div id="flash" aria-hidden="true"></div>
 
@@ -255,8 +286,9 @@
         </div>
       </div>
 
-      <h1 class="font-display text-3xl font-extrabold text-white leading-tight text-balance">You're on the guest list.</h1>
-      <p class="text-white/80 text-sm font-medium mt-2 mb-5">Check in to unlock your personal KATSEYE VIP pass. ✨</p>
+      <p class="font-monoTech text-[10px] font-extrabold uppercase tracking-[0.3em] text-katRose mb-1">★ KATSEYE presents ★</p>
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-katInk leading-tight text-balance">You're on the guest list.</h1>
+      <p class="text-katInk/75 text-sm font-semibold mt-2 mb-5">Check in to unlock your personal KATSEYE VIP pass. ✨</p>
 
       <form id="gate-form" class="space-y-2.5">
         <input id="gate-name" type="text" autocomplete="name" placeholder="Your name, VIP…"
@@ -266,7 +298,7 @@
           Check in →
         </button>
       </form>
-      <button id="gate-skip" type="button" class="mt-3 text-white/70 hover:text-white underline text-xs font-semibold">Skip — just show me the invite</button>
+      <button id="gate-skip" type="button" class="mt-3 text-katInk/60 hover:text-katInk underline text-xs font-semibold">Skip — just show me the invite</button>
     </div>
   </div>
 
@@ -287,65 +319,84 @@
          1. THE LIVING VIP PASS (hero, tilts with motion)
     ========================================================= -->
     <section class="pass-scene">
-      <div id="vip-pass" class="pass-3d holo-foil p-1.5 rounded-[32px] border-2 border-katInk shadow-[0_14px_30px_-8px_rgba(20,17,31,0.5),0_8px_0_#14111F] relative">
-        <div class="glass-card rounded-[26px] border-2 border-katInk p-5 sm:p-7 relative overflow-hidden">
-          <div class="pass-sheen" aria-hidden="true"></div>
+      <p class="text-center font-monoTech text-[11px] font-extrabold uppercase tracking-[0.3em] text-katInk/70 mb-3">★ KATSEYE presents ★</p>
+      <div id="vip-pass" class="pass-3d holo-foil p-2 rounded-[34px] border-[3px] border-katInk shadow-[0_24px_48px_-12px_rgba(20,17,31,0.55),0_11px_0_#14111F] relative">
+        <div class="glass-card rounded-[28px] border-2 border-katInk p-5 sm:p-7 relative overflow-hidden">
+          <div class="pass-rays" aria-hidden="true"></div>
+          <div class="bulb-frame" aria-hidden="true"></div>
+          <div class="pass-sheen" aria-hidden="true" style="z-index:5"></div>
 
-          <!-- lanyard slot -->
-          <div class="mx-auto mb-3.5 w-14 h-3 rounded-full bg-[var(--bg)] border-2 border-katInk shadow-inner depth-1" aria-hidden="true"></div>
-
-          <div class="flex items-center justify-between gap-2 depth-1">
-            <span class="font-monoTech text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-katRose">✦ VIP ALL-ACCESS</span>
-            <span class="font-monoTech text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full bg-katInk text-white">BACKSTAGE</span>
+          <!-- holographic authenticity seal -->
+          <div class="absolute top-3 right-3 z-[4]">
+            <div class="holo-seal w-12 h-12 rounded-full border-2 border-katInk flex items-center justify-center shadow-md">
+              <div class="w-9 h-9 rounded-full bg-katPearl border border-katInk/40 flex items-center justify-center text-center">
+                <span class="font-monoTech text-[7px] font-extrabold text-katInk leading-[1.05]">GENUINE<br>VIP ★</span>
+              </div>
+            </div>
           </div>
 
-          <div class="mt-4 flex items-center gap-4 depth-2">
-            <!-- portrait (swap src with a web-friendly anayna.jpg to show her photo) -->
-            <div class="holo-foil shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-2xl p-1 border-2 border-katInk shadow-md">
+          <!-- lanyard slot -->
+          <div class="relative z-[2] mx-auto w-16 h-3 rounded-full bg-[var(--bg)] border-2 border-katInk shadow-inner" aria-hidden="true"></div>
+
+          <!-- admit one band -->
+          <div class="relative z-[2] mt-3 flex items-center justify-between gap-2">
+            <span class="font-monoTech text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.16em] text-katRose">✦ ADMIT ONE</span>
+            <span class="font-monoTech text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full bg-katInk text-white">ALL-ACCESS</span>
+          </div>
+
+          <!-- grand show title -->
+          <div class="relative z-[2] text-center mt-3">
+            <p class="font-monoTech text-[10px] font-bold uppercase tracking-[0.28em] text-katRose">Soft Is Strong Edition</p>
+            <h1 class="font-display text-[2.8rem] sm:text-6xl font-extrabold tracking-tight leading-[0.88] text-katInk mt-1">ANAYNA</h1>
+            <div class="flex items-center justify-center gap-2 mt-1.5">
+              <span class="h-px w-8 bg-katInk/30"></span>
+              <span class="font-editorial italic text-3xl sm:text-4xl text-katRose leading-none">turns ten</span>
+              <span class="h-px w-8 bg-katInk/30"></span>
+            </div>
+          </div>
+
+          <!-- portrait -->
+          <div class="relative z-[2] flex justify-center mt-4">
+            <div class="holo-foil shrink-0 w-28 h-28 sm:w-32 sm:h-32 rounded-2xl p-1 border-2 border-katInk shadow-md">
+              <!-- swap src with a web-friendly anayna.jpg to show her photo -->
               <img id="anayna-portrait" src="anayna.jpg" alt="Anayna, the birthday star"
                 class="w-full h-full object-cover object-top rounded-xl bg-katLavender border border-katInk/25" />
             </div>
-            <div class="min-w-0 text-left">
-              <p class="font-monoTech text-[10px] font-bold uppercase tracking-[0.2em] text-katRose">SOFT IS STRONG EDITION</p>
-              <h1 class="font-display text-3xl sm:text-[2.3rem] font-extrabold tracking-tight leading-none text-katInk">
-                ANAYNA <span class="font-editorial italic font-normal text-katRose">10</span>
-              </h1>
-              <p class="text-xs text-katInk/75 font-semibold mt-1">A hands-on art party with treats &amp; KATSEYE vibes.</p>
-            </div>
           </div>
+          <div class="relative z-[2] text-center mt-2 text-sm tracking-[0.35em] text-katPurple select-none" aria-hidden="true">★★★★★★</div>
 
-          <!-- guest name row + pass no -->
-          <div class="mt-4 flex items-end justify-between gap-3 depth-1">
+          <!-- admit guest plate -->
+          <div class="relative z-[2] mt-4 rounded-2xl bg-white/70 border-2 border-katInk p-3 flex items-end justify-between gap-3 shadow-[0_2px_0_#14111F]">
             <div class="min-w-0">
-              <div class="font-monoTech text-[9px] font-bold uppercase tracking-wider text-katInk/55">ADMIT — GUEST</div>
-              <div id="pass-guest" class="font-display text-lg sm:text-xl font-extrabold text-katInk leading-tight break-words">VIP GUEST</div>
-              <div class="mt-1 inline-flex items-center gap-1.5">
-                <span id="pass-status-chip" class="hidden items-center gap-1 px-2 py-0.5 rounded-full bg-katMint border border-katInk/20 font-monoTech text-[10px] font-bold text-katInk"></span>
+              <div class="font-monoTech text-[9px] font-bold uppercase tracking-wider text-katInk/55">Admit — Guest</div>
+              <div id="pass-guest" class="font-display text-lg sm:text-2xl font-extrabold text-katInk leading-tight break-words">VIP GUEST</div>
+              <div class="mt-1">
+                <span id="pass-status-chip" class="hidden items-center gap-1 px-2 py-0.5 rounded-full border border-katInk/20 font-monoTech text-[10px] font-bold text-katInk"></span>
               </div>
             </div>
             <div class="shrink-0 text-right">
-              <div class="font-monoTech text-[9px] font-bold uppercase text-katInk/55">PASS #</div>
-              <div id="pass-serial" class="font-monoTech text-[13px] font-extrabold text-katInk">KTS-10</div>
+              <div class="font-monoTech text-[9px] font-bold uppercase text-katInk/55">Pass No.</div>
+              <div id="pass-serial" class="font-monoTech text-[14px] font-extrabold text-katRose">KTS-10</div>
             </div>
           </div>
 
           <!-- QR + barcode -->
-          <div class="mt-3 flex items-center justify-between gap-3 depth-1">
-            <canvas id="pass-qr" width="128" height="128" class="w-14 h-14 rounded-lg bg-white border-2 border-katInk" aria-label="Decorative VIP QR code"></canvas>
-            <canvas id="pass-barcode" width="420" height="70" class="flex-1 min-w-0 h-9 rounded-md bg-white border-2 border-katInk" aria-hidden="true"></canvas>
+          <div class="relative z-[2] mt-3 flex items-center justify-between gap-3">
+            <canvas id="pass-qr" width="128" height="128" class="w-16 h-16 rounded-lg bg-white border-2 border-katInk" aria-label="Decorative VIP QR code"></canvas>
+            <canvas id="pass-barcode" width="420" height="70" class="flex-1 min-w-0 h-10 rounded-md bg-white border-2 border-katInk" aria-hidden="true"></canvas>
           </div>
 
-          <div class="ticket-divider my-4 depth-1" aria-hidden="true"></div>
+          <div class="ticket-divider my-4 relative z-[2]" aria-hidden="true"></div>
 
           <!-- event facts -->
-          <div class="grid grid-cols-3 gap-2 text-left depth-1">
+          <div class="relative z-[2] grid grid-cols-3 gap-2 text-center">
             <div><div class="font-monoTech text-[9px] font-bold uppercase text-katInk/55">Date</div><div class="font-extrabold text-xs text-katInk">Wed, 23 Dec</div><div class="text-[10px] text-katInk/70 font-semibold">2026</div></div>
             <div><div class="font-monoTech text-[9px] font-bold uppercase text-katInk/55">Showtime</div><div class="font-extrabold text-xs text-katInk">11 AM–2 PM</div><div class="text-[10px] text-katInk/70 font-semibold">IST</div></div>
             <div><div class="font-monoTech text-[9px] font-bold uppercase text-katInk/55">Venue</div><div class="font-extrabold text-xs text-katInk">Malad West</div><div class="text-[10px] text-katInk/70 font-semibold">Mumbai</div></div>
           </div>
 
           <!-- countdown -->
-          <div class="mt-4 depth-1">
+          <div class="relative z-[2] mt-4">
             <p class="font-monoTech text-[10px] font-bold uppercase tracking-[0.16em] text-katInk/70 mb-2">⏳ Countdown to doors</p>
             <div id="countdown-grid" class="grid grid-cols-4 gap-1.5" aria-live="polite">
               <div class="bg-white border-2 border-katInk rounded-xl py-2 text-center shadow-[0_2px_0_#14111F]"><div id="cd-days" class="font-display text-lg font-extrabold tabular-nums">--</div><div class="font-monoTech text-[9px] font-bold uppercase text-katInk/60">Days</div></div>
@@ -356,12 +407,12 @@
             <p id="countdown-live" class="hidden mt-2 font-display text-sm font-extrabold text-katRose">🎉 It's party time — see you at the studio!</p>
           </div>
 
-          <a id="hero-rsvp-cta" href="#rsvp-section" class="pop-btn mt-5 inline-flex w-full items-center justify-center gap-2 py-3 rounded-2xl bg-katRose text-white border-2 border-katInk font-extrabold text-sm depth-1">
-            RSVP for Anayna ↓
+          <a id="hero-rsvp-cta" href="#rsvp-section" class="pop-btn relative z-[2] mt-5 inline-flex w-full items-center justify-center gap-2 py-3.5 rounded-2xl bg-katRose text-white border-2 border-katInk font-extrabold text-sm">
+            🎟️ RSVP for Anayna ↓
           </a>
         </div>
       </div>
-      <p class="text-center text-[11px] font-semibold text-katInk/55 mt-2.5 font-monoTech">Tilt your phone to shine the pass ✨</p>
+      <p class="text-center text-[11px] font-semibold text-katInk/55 mt-2.5 font-monoTech">Tilt your phone to shine the pass ✨ · one-of-a-kind laminate</p>
     </section>
 
     <!-- =========================================================
@@ -402,6 +453,20 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PARTY DETAILS
+    ========================================================= -->
+    <section class="glass-card border-2 border-katInk rounded-[28px] p-5 sm:p-6 shadow-[0_6px_0_#14111F]">
+      <span class="font-monoTech text-[11px] font-bold uppercase tracking-widest text-katRose">THE FINE PRINT</span>
+      <h2 class="font-display text-xl sm:text-2xl font-extrabold text-katInk tracking-tight mb-3">Good to Know</h2>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="rounded-2xl bg-katPink/30 border-2 border-katInk p-3"><div class="text-lg" aria-hidden="true">👗</div><div class="font-extrabold text-xs text-katInk mt-1">Dress code</div><div class="text-[11px] text-katInk/75 font-semibold leading-snug">Sparkle &amp; pastel — come as a star</div></div>
+        <div class="rounded-2xl bg-katLavender/50 border-2 border-katInk p-3"><div class="text-lg" aria-hidden="true">🎁</div><div class="font-extrabold text-xs text-katInk mt-1">Bring</div><div class="text-[11px] text-katInk/75 font-semibold leading-snug">Just your star power — no gifts needed</div></div>
+        <div class="rounded-2xl bg-katSky/40 border-2 border-katInk p-3"><div class="text-lg" aria-hidden="true">👨‍👩‍👧</div><div class="font-extrabold text-xs text-katInk mt-1">Parents</div><div class="text-[11px] text-katInk/75 font-semibold leading-snug">Welcome to stay or drop-off</div></div>
+        <div class="rounded-2xl bg-katMint/50 border-2 border-katInk p-3"><div class="text-lg" aria-hidden="true">🥜</div><div class="font-extrabold text-xs text-katInk mt-1">Allergies</div><div class="text-[11px] text-katInk/75 font-semibold leading-snug">Tell us in your RSVP note</div></div>
       </div>
     </section>
 
