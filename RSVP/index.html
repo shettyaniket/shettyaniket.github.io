@@ -288,14 +288,14 @@
 
       <p class="font-monoTech text-[10px] font-extrabold uppercase tracking-[0.3em] text-katRose mb-1">★ KATSEYE presents ★</p>
       <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-katInk leading-tight text-balance">You're on the guest list.</h1>
-      <p class="text-katInk/75 text-sm font-semibold mt-2 mb-5">Check in to unlock your personal KATSEYE VIP pass. ✨</p>
+      <p class="text-katInk/75 text-sm font-semibold mt-2 mb-5">Pop in your name to preview your VIP pass — then confirm your RSVP below to activate it. ✨</p>
 
       <form id="gate-form" class="space-y-2.5">
         <input id="gate-name" type="text" autocomplete="name" placeholder="Your name, VIP…"
           class="w-full text-center px-4 py-3.5 rounded-2xl bg-white/95 border-2 border-katInk text-base font-bold text-katInk placeholder:text-katInk/40 focus:outline-none focus:ring-2 focus:ring-katPink" />
         <button id="gate-submit" type="submit"
           class="pop-btn w-full py-3.5 rounded-2xl bg-katRose text-white border-2 border-katInk font-extrabold text-base">
-          Check in →
+          Preview my pass →
         </button>
       </form>
       <button id="gate-skip" type="button" class="mt-3 text-katInk/60 hover:text-katInk underline text-xs font-semibold">Skip — just show me the invite</button>
@@ -341,7 +341,7 @@
           <!-- admit one band -->
           <div class="relative z-[2] mt-3 flex items-center justify-between gap-2">
             <span class="font-monoTech text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.16em] text-katRose">✦ ADMIT ONE</span>
-            <span class="font-monoTech text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full bg-katInk text-white">ALL-ACCESS</span>
+            <span id="pass-access-pill" class="font-monoTech text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-300 text-katInk">PENDING</span>
           </div>
 
           <!-- grand show title -->
@@ -407,8 +407,10 @@
             <p id="countdown-live" class="hidden mt-2 font-display text-sm font-extrabold text-katRose">🎉 It's party time — see you at the studio!</p>
           </div>
 
-          <a id="hero-rsvp-cta" href="#rsvp-section" class="pop-btn relative z-[2] mt-5 inline-flex w-full items-center justify-center gap-2 py-3.5 rounded-2xl bg-katRose text-white border-2 border-katInk font-extrabold text-sm">
-            🎟️ RSVP for Anayna ↓
+          <p id="pass-activate-hint" class="relative z-[2] mt-4 text-center font-monoTech text-[10px] font-extrabold uppercase tracking-wider text-katRose">⚠ Provisional pass — confirm your RSVP below to activate</p>
+
+          <a id="hero-rsvp-cta" href="#rsvp-section" class="pop-btn relative z-[2] mt-3 inline-flex w-full items-center justify-center gap-2 py-3.5 rounded-2xl bg-katRose text-white border-2 border-katInk font-extrabold text-sm">
+            🎟️ Confirm RSVP to activate ↓
           </a>
         </div>
       </div>
@@ -457,16 +459,52 @@
     </section>
 
     <!-- =========================================================
-         PARTY DETAILS
+         BACKSTAGE PASS — FLIP TO READ HOUSE RULES
     ========================================================= -->
-    <section class="glass-card border-2 border-katInk rounded-[28px] p-5 sm:p-6 shadow-[0_6px_0_#14111F]">
-      <span class="font-monoTech text-[11px] font-bold uppercase tracking-widest text-katRose">THE FINE PRINT</span>
-      <h2 class="font-display text-xl sm:text-2xl font-extrabold text-katInk tracking-tight mb-3">Good to Know</h2>
-      <div class="grid grid-cols-2 gap-2.5">
-        <div class="rounded-2xl bg-katPink/30 border-2 border-katInk p-3"><div class="text-lg" aria-hidden="true">👗</div><div class="font-extrabold text-xs text-katInk mt-1">Dress code</div><div class="text-[11px] text-katInk/75 font-semibold leading-snug">Sparkle &amp; pastel — come as a star</div></div>
-        <div class="rounded-2xl bg-katLavender/50 border-2 border-katInk p-3"><div class="text-lg" aria-hidden="true">🎁</div><div class="font-extrabold text-xs text-katInk mt-1">Bring</div><div class="text-[11px] text-katInk/75 font-semibold leading-snug">Just your star power — no gifts needed</div></div>
-        <div class="rounded-2xl bg-katSky/40 border-2 border-katInk p-3"><div class="text-lg" aria-hidden="true">👨‍👩‍👧</div><div class="font-extrabold text-xs text-katInk mt-1">Parents</div><div class="text-[11px] text-katInk/75 font-semibold leading-snug">Welcome to stay or drop-off</div></div>
-        <div class="rounded-2xl bg-katMint/50 border-2 border-katInk p-3"><div class="text-lg" aria-hidden="true">🥜</div><div class="font-extrabold text-xs text-katInk mt-1">Allergies</div><div class="text-[11px] text-katInk/75 font-semibold leading-snug">Tell us in your RSVP note</div></div>
+    <section>
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div>
+          <span class="font-monoTech text-[11px] font-bold uppercase tracking-widest text-katRose">THE FINE PRINT</span>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-katInk tracking-tight">Backstage Rules</h2>
+        </div>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/90 border border-katInk text-katInk shadow-[0_2px_0_#14111F]">Tap to flip ↻</span>
+      </div>
+
+      <div class="flip-stage cursor-pointer select-none" role="button" tabindex="0" aria-label="Flip the backstage pass to read the house rules"
+        onclick="this.classList.toggle('is-flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('is-flipped');}">
+        <div class="flip-inner" style="min-height:282px">
+          <!-- FRONT: laminate -->
+          <div class="flip-face rounded-[26px] bg-katInk text-white border-2 border-katInk p-5 flex flex-col justify-between shadow-[0_6px_0_#A882F6] overflow-hidden">
+            <div class="flex items-center justify-between">
+              <span class="font-monoTech text-[10px] font-extrabold uppercase tracking-[0.2em] text-katPink">★ BACKSTAGE PASS</span>
+              <span class="font-monoTech text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15 border border-white/30">CREW</span>
+            </div>
+            <div>
+              <h3 class="font-display text-4xl font-extrabold leading-[0.9]">HOUSE<br>RULES</h3>
+              <p class="text-xs text-white/70 font-semibold mt-2.5">Every VIP agrees to the fine print. Tap to read ↻</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 h-8 rounded" style="background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 5px);opacity:.85" aria-hidden="true"></div>
+              <span class="font-monoTech text-[10px] font-bold text-katMint">↻ FLIP</span>
+            </div>
+          </div>
+          <!-- BACK: the rules -->
+          <div class="flip-face flip-back rounded-[26px] bg-katPearl border-2 border-katInk p-5 flex flex-col shadow-[0_6px_0_#14111F] overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-monoTech text-[10px] font-extrabold uppercase tracking-[0.18em] text-katRose">BACKSTAGE • HOUSE RULES</span>
+              <span class="font-monoTech text-[10px] font-bold text-katInk/50">↻</span>
+            </div>
+            <ol class="space-y-1.5 text-[12px] text-katInk font-semibold leading-snug">
+              <li class="flex gap-2"><span class="text-katRose font-extrabold shrink-0">01</span><span><strong>All-access</strong> to the art studio, snack bar &amp; dance floor.</span></li>
+              <li class="flex gap-2"><span class="text-katRose font-extrabold shrink-0">02</span><span><strong>Dress code:</strong> sparkle &amp; pastel — come as a star.</span></li>
+              <li class="flex gap-2"><span class="text-katRose font-extrabold shrink-0">03</span><span><strong>Gifts:</strong> your presence is the present — none needed.</span></li>
+              <li class="flex gap-2"><span class="text-katRose font-extrabold shrink-0">04</span><span><strong>Guardians:</strong> parents welcome to stay or drop-off.</span></li>
+              <li class="flex gap-2"><span class="text-katRose font-extrabold shrink-0">05</span><span><strong>Allergies:</strong> note them in your RSVP and we'll sort it.</span></li>
+              <li class="flex gap-2"><span class="text-katRose font-extrabold shrink-0">06</span><span><strong>Golden rule:</strong> have the absolute best time. 💖</span></li>
+            </ol>
+            <p class="mt-auto pt-2 text-[9px] text-katInk/55 font-monoTech leading-snug border-t border-katInk/15">Non-transferable • Valid 23 Dec 2026 only • Management reserves the right to serve extra cake 🎂</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -704,19 +742,35 @@
       var state = { name: '', status: '', note: '', song: '', playlist: [] };
       var passGuest = document.getElementById('pass-guest'),
           passSerial = document.getElementById('pass-serial'),
-          passStatusChip = document.getElementById('pass-status-chip');
+          passStatusChip = document.getElementById('pass-status-chip'),
+          accessPill = document.getElementById('pass-access-pill'),
+          activateHint = document.getElementById('pass-activate-hint');
 
       function applyGuestToPass() {
         var nm = state.name.trim();
+        var confirmed = state.status.indexOf('Count us in') !== -1;
+        var declined = state.status.indexOf("Can't make it") !== -1;
         passGuest.textContent = nm ? nm.toUpperCase() : 'VIP GUEST';
         passSerial.textContent = serialFor(nm);
         drawQR(nm || 'ANAYNA10'); drawBarcode(nm || 'KATSEYE');
-        if (state.status) {
-          passStatusChip.textContent = state.status;
-          passStatusChip.classList.remove('hidden'); passStatusChip.classList.add('inline-flex');
-          if (state.status.indexOf('Count us in') !== -1) { passStatusChip.classList.add('bg-katMint'); passStatusChip.classList.remove('bg-katLavender'); }
-          else { passStatusChip.classList.add('bg-katLavender'); passStatusChip.classList.remove('bg-katMint'); }
-        } else { passStatusChip.classList.add('hidden'); passStatusChip.classList.remove('inline-flex'); }
+
+        // human-readable status chip — always shown so the pass state is clear
+        passStatusChip.classList.remove('hidden'); passStatusChip.classList.add('inline-flex');
+        passStatusChip.classList.remove('bg-katMint', 'bg-katLavender', 'bg-amber-200');
+        if (confirmed) { passStatusChip.textContent = '✓ Confirmed — see you there!'; passStatusChip.classList.add('bg-katMint'); }
+        else if (declined) { passStatusChip.textContent = "💌 Sending love — can't make it"; passStatusChip.classList.add('bg-katLavender'); }
+        else { passStatusChip.textContent = '⏳ Pending — confirm your RSVP below'; passStatusChip.classList.add('bg-amber-200'); }
+
+        // access pill: PENDING until the guest confirms attendance
+        if (accessPill) {
+          accessPill.classList.remove('bg-katInk', 'text-white', 'bg-amber-300', 'bg-katLavender', 'text-katInk');
+          if (confirmed) { accessPill.textContent = 'ALL-ACCESS'; accessPill.classList.add('bg-katInk', 'text-white'); }
+          else if (declined) { accessPill.textContent = 'NOT ATTENDING'; accessPill.classList.add('bg-katLavender', 'text-katInk'); }
+          else { accessPill.textContent = 'PENDING'; accessPill.classList.add('bg-amber-300', 'text-katInk'); }
+        }
+
+        // the "activate" hint only matters while no answer has been given
+        if (activateHint) activateHint.classList.toggle('hidden', confirmed || declined);
       }
 
       /* ---------- portrait fallback ---------- */
@@ -890,12 +944,16 @@
       /* ---------- download pass (PNG) ---------- */
       function downloadPass() {
         var guest = state.name.trim() ? state.name.trim().toUpperCase() : 'VIP GUEST', track = state.song ? state.song.toUpperCase() : 'MALAD WEST', serial = serialFor(state.name);
+        var _conf = state.status.indexOf('Count us in') !== -1, _decl = state.status.indexOf("Can't make it") !== -1;
+        var passBadge = _conf ? 'ALL ACCESS' : (_decl ? 'RSVP' : 'PENDING');
+        var footLabel = _conf ? 'COUNT US IN ✓' : (_decl ? "CAN'T MAKE IT" : 'RSVP PENDING');
+        var footColor = _conf ? '#D63E88' : (_decl ? '#A882F6' : '#9A8FB0');
         function esc(s) { return String(s).replace(/[<>&'"]/g, function (c) { return ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c]; }); }
         var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="460" viewBox="0 0 840 460">' +
           '<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F9B8D9"/><stop offset="50%" stop-color="#EFE6FF"/><stop offset="100%" stop-color="#BAE6FD"/></linearGradient></defs>' +
           '<rect width="840" height="460" rx="34" fill="url(#b)"/><rect x="20" y="20" width="800" height="420" rx="26" fill="#FCF9FF" stroke="#14111F" stroke-width="5"/>' +
           '<rect x="44" y="42" width="210" height="34" rx="17" fill="#14111F"/><text x="149" y="64" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="14" letter-spacing="2" fill="#FFFFFF">KATSEYE VIP PASS</text>' +
-          '<rect x="636" y="42" width="160" height="34" rx="17" fill="#CCF7E5" stroke="#14111F" stroke-width="2.5"/><text x="716" y="64" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="13" letter-spacing="1.5" fill="#14111F">ALL ACCESS</text>' +
+          '<rect x="636" y="42" width="160" height="34" rx="17" fill="#CCF7E5" stroke="#14111F" stroke-width="2.5"/><text x="716" y="64" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="13" letter-spacing="1.5" fill="#14111F">' + esc(passBadge) + '</text>' +
           '<text x="48" y="128" font-family="sans-serif" font-weight="700" font-size="15" letter-spacing="2.5" fill="#6B647A">BACKSTAGE GUEST</text>' +
           '<text x="48" y="182" font-family="sans-serif" font-weight="800" font-size="46" fill="#14111F">' + esc(guest) + '</text>' +
           '<text x="48" y="226" font-family="sans-serif" font-weight="700" font-size="20" fill="#D63E88">ANAYNA TURNS 10 • SOFT IS STRONG EDITION</text>' +
@@ -903,7 +961,7 @@
           '<text x="696" y="174" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="26" fill="#14111F">' + esc(serial) + '</text><text x="696" y="208" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="14" fill="#D63E88">' + esc(track) + '</text>' +
           '<line x1="44" y1="274" x2="796" y2="274" stroke="#14111F" stroke-width="3" stroke-dasharray="10 10"/>' +
           '<text x="48" y="325" font-family="sans-serif" font-weight="800" font-size="20" fill="#14111F">WED, 23 DEC 2026</text><text x="420" y="325" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="20" fill="#14111F">11:00 AM – 2:00 PM</text><text x="792" y="325" text-anchor="end" font-family="sans-serif" font-weight="800" font-size="20" fill="#14111F">MALAD WEST</text>' +
-          '<text x="48" y="392" font-family="sans-serif" font-weight="700" font-size="15" fill="#14111F">RSVP: Rachna Rai (+91 98339 26842)</text><text x="792" y="392" text-anchor="end" font-family="sans-serif" font-weight="800" font-size="15" fill="#D63E88">COUNT US IN ✓</text></svg>';
+          '<text x="48" y="392" font-family="sans-serif" font-weight="700" font-size="15" fill="#14111F">RSVP: Rachna Rai (+91 98339 26842)</text><text x="792" y="392" text-anchor="end" font-family="sans-serif" font-weight="800" font-size="15" fill="' + footColor + '">' + esc(footLabel) + '</text></svg>';
         var base = guest.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'vip-guest';
         var blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), url = URL.createObjectURL(blob);
         function dl(href, name) { var a = document.createElement('a'); a.href = href; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a); }
@@ -959,7 +1017,8 @@
       function checkIn(name) {
         var n = (name || '').trim();
         if (flash && !reduce) { flash.classList.remove('flash-go'); void flash.offsetWidth; flash.classList.add('flash-go'); }
-        SFX.win(); confetti(150);
+        // A light sparkle for the preview — the full confetti is saved for RSVP confirmation.
+        SFX.unlock(); confetti(60);
         openInvite(n);
         if (n) setTimeout(function () { spawnStarBurst(document.getElementById('vip-pass')); }, reduce ? 0 : 300);
       }
