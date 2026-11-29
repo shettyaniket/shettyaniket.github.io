@@ -43,7 +43,7 @@
     /* =========================================================
        DESIGN TOKENS — "soft is strong" holographic KATSEYE party.
        Layout: pastel invitation that unlocks a surprise VIP pass
-       only after the guest confirms they're coming.
+       (with a loading beat) below the RSVP once the guest says yes.
     ========================================================= */
     :root {
       --bg: #F3ECFF; --ink: #14111F; --pearl: #FCF9FF; --rose: #D63E88;
@@ -71,7 +71,6 @@
     .holo-foil { background: linear-gradient(130deg,#f5d0fe 0%,#fbcfe8 22%,#e0e7ff 45%,#bae6fd 68%,#f3e8ff 88%,#fbcfe8 100%); background-size: 240% 240%; animation: holoFlow 8s ease infinite; }
     @keyframes holoFlow { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
 
-    /* living VIP pass */
     .pass-scene { perspective: 1400px; }
     .pass-3d { transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); transform-style: preserve-3d; transition: transform 0.18s cubic-bezier(0.22,1,0.36,1); will-change: transform; }
     .pass-sheen { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(130px 130px at var(--glow-x) var(--glow-y), rgba(255,255,255,0.85), rgba(255,255,255,0) 60%); mix-blend-mode: overlay; opacity: 0.9; }
@@ -114,6 +113,10 @@
     @keyframes puzzleShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
     .puzzle-shake { animation: puzzleShake 0.28s ease-in-out; }
 
+    /* spinning loader for the pass reveal */
+    .pass-spinner { width: 38px; height: 38px; border: 4px solid rgba(20,17,31,0.15); border-top-color: #D63E88; border-radius: 9999px; animation: passSpin 0.7s linear infinite; }
+    @keyframes passSpin { to { transform: rotate(360deg); } }
+
     .ticker-mask { overflow: hidden; }
     .ticker-track { display: inline-flex; white-space: nowrap; animation: tickerScroll 24s linear infinite; }
     @keyframes tickerScroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
@@ -124,7 +127,6 @@
     .field-nudge { box-shadow: 0 0 0 3px rgba(214,62,136,0.35) !important; border-color: #D63E88 !important; }
     button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #D63E88; outline-offset: 2px; }
 
-    /* check-in gate + surprise reveal share a bright pastel wash */
     .pastel-wash {
       background:
         radial-gradient(50% 42% at 18% 12%, rgba(249,184,217,0.95), transparent 60%),
@@ -144,14 +146,12 @@
     #flash { position: fixed; inset: 0; z-index: 99; background: #fff; opacity: 0; pointer-events: none; }
     #flash.flash-go { animation: flashWhite 0.55s ease-out forwards; }
 
-    #reveal { position: fixed; inset: 0; z-index: 94; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-
     .content-locked { max-height: 100vh; overflow: hidden; }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .aurora, .holo-foil, .gate-float, .lanyard-drop, .ticker-track, .eq span, .card-reveal-anim,
-      .pass-pop, .stamp-in, .puzzle-shake, #flash, .bulb-frame, .holo-seal, .balloon { animation: none !important; }
+      .pass-pop, .stamp-in, .puzzle-shake, .pass-spinner, #flash, .bulb-frame, .holo-seal, .balloon { animation: none !important; }
       .balloon { transform: none !important; }
       .pass-3d { transition: none !important; transform: none !important; }
       .pop-btn:hover { transform: none; }
@@ -159,7 +159,7 @@
       .grain-overlay { display: none; }
       #gate { transition: opacity 0.2s ease; }
     }
-    @media print { #gate, #reveal, #confetti-canvas, .aurora, .grain-overlay, #sound-toggle { display: none !important; } body { background: #fff; } .pop-btn, .glass-card, .holo-foil { box-shadow: none !important; } }
+    @media print { #gate, #confetti-canvas, .aurora, .grain-overlay, #sound-toggle { display: none !important; } body { background: #fff; } .pop-btn, .glass-card, .holo-foil { box-shadow: none !important; } }
   </style>
 </head>
 <body class="min-h-screen selection:bg-katPink selection:text-katInk">
@@ -205,102 +205,6 @@
         <button id="gate-submit" type="submit" class="pop-btn w-full py-3.5 rounded-2xl bg-katRose text-white border-2 border-katInk font-extrabold text-base">Open my invitation →</button>
       </form>
       <button id="gate-skip" type="button" class="mt-3 text-katInk/60 hover:text-katInk underline text-xs font-semibold">Skip — just show me the invite</button>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       SURPRISE VIP PASS REVEAL (hidden until "Count us in!")
-  ========================================================= -->
-  <div id="reveal" class="pastel-wash hidden" role="dialog" aria-modal="true" aria-label="Your VIP pass">
-    <div class="min-h-full flex flex-col items-center justify-start sm:justify-center gap-4 px-4"
-      style="padding-top: max(28px, env(safe-area-inset-top,0px)); padding-bottom: max(28px, env(safe-area-inset-bottom,0px));">
-
-      <div class="text-center max-w-md">
-        <p class="font-monoTech text-[11px] font-extrabold uppercase tracking-[0.35em] text-katRose">★ surprise ★</p>
-        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-katInk leading-tight">You're on the list!</h2>
-        <p class="text-katInk/75 text-sm font-semibold mt-1">Here's your personal KATSEYE VIP pass, <span id="reveal-name" class="text-katRose font-extrabold">VIP</span> 🎉</p>
-      </div>
-
-      <!-- THE GRAND PASS -->
-      <section class="pass-scene w-full max-w-md">
-        <div id="vip-pass" class="pass-3d holo-foil p-2 rounded-[34px] border-[3px] border-katInk shadow-[0_24px_48px_-12px_rgba(20,17,31,0.55),0_11px_0_#14111F] relative">
-          <div class="glass-card rounded-[28px] border-2 border-katInk p-5 sm:p-7 relative overflow-hidden">
-            <div class="pass-rays" aria-hidden="true"></div>
-            <div class="bulb-frame" aria-hidden="true"></div>
-            <div class="pass-sheen" aria-hidden="true" style="z-index:5"></div>
-
-            <div class="absolute top-3 right-3 z-[4]">
-              <div class="holo-seal w-12 h-12 rounded-full border-2 border-katInk flex items-center justify-center shadow-md">
-                <div class="w-9 h-9 rounded-full bg-katPearl border border-katInk/40 flex items-center justify-center text-center">
-                  <span class="font-monoTech text-[7px] font-extrabold text-katInk leading-[1.05]">GENUINE<br>VIP ★</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="relative z-[2] mx-auto w-16 h-3 rounded-full bg-[var(--bg)] border-2 border-katInk shadow-inner" aria-hidden="true"></div>
-
-            <div class="relative z-[2] mt-3 flex items-center justify-between gap-2">
-              <span class="font-monoTech text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.16em] text-katRose">✦ ADMIT ONE</span>
-              <span class="font-monoTech text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full bg-katInk text-white">ALL-ACCESS</span>
-            </div>
-
-            <div class="relative z-[2] text-center mt-3">
-              <p class="font-monoTech text-[10px] font-bold uppercase tracking-[0.28em] text-katRose">Soft Is Strong Edition</p>
-              <h1 class="font-display text-[2.8rem] sm:text-6xl font-extrabold tracking-tight leading-[0.88] text-katInk mt-1">ANAYNA</h1>
-              <div class="flex items-center justify-center gap-2 mt-1.5">
-                <span class="h-px w-8 bg-katInk/30"></span>
-                <span class="font-editorial italic text-3xl sm:text-4xl text-katRose leading-none">turns ten</span>
-                <span class="h-px w-8 bg-katInk/30"></span>
-              </div>
-            </div>
-
-            <div class="relative z-[2] flex justify-center mt-4">
-              <div class="holo-foil shrink-0 w-28 h-28 sm:w-32 sm:h-32 rounded-2xl p-1 border-2 border-katInk shadow-md">
-                <!-- swap src with a web-friendly anayna.jpg to show her photo -->
-                <img id="pass-portrait" class="portrait-img w-full h-full object-cover object-top rounded-xl bg-katLavender border border-katInk/25" src="anayna.jpg" alt="Anayna, the birthday star" />
-              </div>
-            </div>
-            <div class="relative z-[2] text-center mt-2 text-sm tracking-[0.35em] text-katPurple select-none" aria-hidden="true">★★★★★★</div>
-
-            <div class="relative z-[2] mt-4 rounded-2xl bg-white/70 border-2 border-katInk p-3 flex items-end justify-between gap-3 shadow-[0_2px_0_#14111F]">
-              <div class="min-w-0">
-                <div class="font-monoTech text-[9px] font-bold uppercase tracking-wider text-katInk/55">Admit — Guest</div>
-                <div id="pass-guest" class="font-display text-lg sm:text-2xl font-extrabold text-katInk leading-tight break-words">VIP GUEST</div>
-                <div class="mt-1"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-katMint border border-katInk/20 font-monoTech text-[10px] font-bold text-katInk">✓ CONFIRMED</span></div>
-              </div>
-              <div class="shrink-0 text-right">
-                <div class="font-monoTech text-[9px] font-bold uppercase text-katInk/55">Pass No.</div>
-                <div id="pass-serial" class="font-monoTech text-[14px] font-extrabold text-katRose">KTS-10</div>
-              </div>
-            </div>
-
-            <div class="relative z-[2] mt-3 flex items-center justify-between gap-3">
-              <canvas id="pass-qr" width="128" height="128" class="w-16 h-16 rounded-lg bg-white border-2 border-katInk" aria-label="Decorative VIP QR code"></canvas>
-              <canvas id="pass-barcode" width="420" height="70" class="flex-1 min-w-0 h-10 rounded-md bg-white border-2 border-katInk" aria-hidden="true"></canvas>
-            </div>
-
-            <div class="ticket-divider my-4 relative z-[2]" aria-hidden="true"></div>
-
-            <div class="relative z-[2] grid grid-cols-3 gap-2 text-center">
-              <div><div class="font-monoTech text-[9px] font-bold uppercase text-katInk/55">Date</div><div class="font-extrabold text-xs text-katInk">Wed, 23 Dec</div><div class="text-[10px] text-katInk/70 font-semibold">2026</div></div>
-              <div><div class="font-monoTech text-[9px] font-bold uppercase text-katInk/55">Showtime</div><div class="font-extrabold text-xs text-katInk">11 AM–2 PM</div><div class="text-[10px] text-katInk/70 font-semibold">IST</div></div>
-              <div><div class="font-monoTech text-[9px] font-bold uppercase text-katInk/55">Venue</div><div class="font-extrabold text-xs text-katInk">Malad West</div><div class="text-[10px] text-katInk/70 font-semibold">Mumbai</div></div>
-            </div>
-          </div>
-        </div>
-        <p class="text-center text-[11px] font-semibold text-katInk/55 mt-2.5 font-monoTech">Tilt your phone to shine the pass ✨ · one-of-a-kind laminate</p>
-      </section>
-
-      <div class="w-full max-w-md grid gap-2.5">
-        <a id="reveal-whatsapp" href="https://wa.me/919833926842" target="_blank" rel="noopener noreferrer" class="pop-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-katInk font-extrabold text-sm border-2 border-katInk">
-          <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.188-1.359a9.926 9.926 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969 0-2.664-1.037-5.168-2.922-7.053A9.903 9.903 0 0 0 12.031 2zm5.822 14.281c-.246.693-1.432 1.326-1.984 1.408-.508.076-1.15.108-1.855-.115-.428-.136-.977-.318-1.682-.623-2.961-1.279-4.895-4.26-5.043-4.457-.148-.197-1.205-1.602-1.205-3.057 0-1.455.762-2.17 1.033-2.467.271-.297.592-.371.789-.371.197 0 .395.002.568.01.182.009.426-.069.666.508.246.592.838 2.045.912 2.193.074.148.123.321.025.518-.099.197-.148.321-.296.493-.148.173-.312.386-.445.518-.148.148-.302.309-.13.605.173.296.767 1.265 1.646 2.049 1.131 1.008 2.084 1.321 2.38 1.469.296.148.469.123.642-.074.173-.197.74-.863.938-1.16.197-.296.395-.247.666-.148.271.099 1.727.814 2.023.962.296.148.493.222.567.345.074.124.074.716-.172 1.409z"/></svg>
-          <span>Send my RSVP on WhatsApp</span>
-        </a>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button id="reveal-download" type="button" class="pop-btn py-3 px-3 rounded-2xl bg-katLavender hover:bg-katPink/50 border-2 border-katInk font-extrabold text-xs sm:text-sm text-katInk">⬇ Save my pass</button>
-          <button id="reveal-close" type="button" class="pop-btn py-3 px-3 rounded-2xl bg-white hover:bg-katLavender/50 border-2 border-katInk font-extrabold text-xs sm:text-sm text-katInk">Back to invite</button>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -467,7 +371,6 @@
           <div><label for="guest-note" class="block text-xs font-extrabold uppercase tracking-wider text-katInk mb-1">Optional Note (Allergies / Accompanying Parent)</label><input id="guest-note" type="text" placeholder="e.g., 1 kid + 1 parent, no nut allergies" class="w-full px-3.5 py-3 rounded-2xl bg-white border-2 border-katInk text-sm font-semibold text-katInk placeholder:text-katInk/40 focus:outline-none focus:ring-2 focus:ring-katPurple" /></div>
           <div id="selected-song-banner" class="hidden items-center justify-between px-3.5 py-2 rounded-xl bg-katLavender/80 border border-katInk text-xs font-bold text-katInk"><span>🎶 KATSEYE track starred: <strong id="selected-song-name" class="text-katRose"></strong></span><button type="button" id="clear-song" class="underline text-katInk/70 hover:text-katInk ml-2">Clear</button></div>
           <p id="rsvp-validation" class="hidden text-xs font-bold text-katRose" role="alert"></p>
-          <button type="button" id="view-pass-btn" class="hidden pop-btn w-full items-center justify-center gap-2 py-3 rounded-2xl bg-katMint hover:bg-katMint/70 border-2 border-katInk font-extrabold text-xs sm:text-sm text-katInk cursor-pointer">🎟️ View your VIP pass</button>
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-1">
             <a id="whatsappLink" href="https://wa.me/919833926842" target="_blank" rel="noopener noreferrer" class="pop-btn sm:col-span-7 flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-katInk font-extrabold text-sm border-2 border-katInk text-center cursor-pointer">
               <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.188-1.359a9.926 9.926 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969 0-2.664-1.037-5.168-2.922-7.053A9.903 9.903 0 0 0 12.031 2zm5.822 14.281c-.246.693-1.432 1.326-1.984 1.408-.508.076-1.15.108-1.855-.115-.428-.136-.977-.318-1.682-.623-2.961-1.279-4.895-4.26-5.043-4.457-.148-.197-1.205-1.602-1.205-3.057 0-1.455.762-2.17 1.033-2.467.271-.297.592-.371.789-.371.197 0 .395.002.568.01.182.009.426-.069.666.508.246.592.838 2.045.912 2.193.074.148.123.321.025.518-.099.197-.148.321-.296.493-.148.173-.312.386-.445.518-.148.148-.302.309-.13.605.173.296.767 1.265 1.646 2.049 1.131 1.008 2.084 1.321 2.38 1.469.296.148.469.123.642-.074.173-.197.74-.863.938-1.16.197-.296.395-.247.666-.148.271.099 1.727.814 2.023.962.296.148.493.222.567.345.074.124.074.716-.172 1.409z"/></svg>
@@ -475,6 +378,101 @@
             </a>
             <button type="button" id="copyBtn" class="pop-btn sm:col-span-5 flex items-center justify-center gap-1.5 py-3.5 px-4 rounded-2xl bg-white hover:bg-katLavender/50 text-katInk font-extrabold text-xs sm:text-sm border-2 border-katInk cursor-pointer"><span id="copyBtnLabel">📋 Copy RSVP</span></button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SURPRISE VIP PASS — revealed inline below RSVP after "Count us in!" -->
+    <section id="pass-reveal" class="hidden scroll-mt-4" aria-live="polite">
+      <!-- spinning loader -->
+      <div id="pass-loader" class="glass-card border-2 border-katInk rounded-[28px] p-8 shadow-[0_6px_0_#14111F] flex-col items-center justify-center gap-3 text-center" style="display:none">
+        <span class="pass-spinner" aria-hidden="true"></span>
+        <p class="font-monoTech text-sm font-extrabold text-katInk">Generating your KATSEYE VIP pass…</p>
+        <p class="font-monoTech text-[11px] text-katInk/60">Printing laminate • encoding pass no. • adding holo-foil ✨</p>
+      </div>
+
+      <!-- the pass (shown once the loader finishes) -->
+      <div id="pass-card" class="hidden">
+        <div class="text-center mb-3">
+          <p class="font-monoTech text-[11px] font-extrabold uppercase tracking-[0.35em] text-katRose">★ you're on the list ★</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-katInk leading-tight">Your VIP pass is ready, <span id="reveal-name" class="text-katRose">VIP</span> 🎉</h2>
+        </div>
+
+        <div class="pass-scene">
+          <div id="vip-pass" class="pass-3d holo-foil p-2 rounded-[34px] border-[3px] border-katInk shadow-[0_24px_48px_-12px_rgba(20,17,31,0.55),0_11px_0_#14111F] relative">
+            <div class="glass-card rounded-[28px] border-2 border-katInk p-5 sm:p-7 relative overflow-hidden">
+              <div class="pass-rays" aria-hidden="true"></div>
+              <div class="bulb-frame" aria-hidden="true"></div>
+              <div class="pass-sheen" aria-hidden="true" style="z-index:5"></div>
+
+              <div class="absolute top-3 right-3 z-[4]">
+                <div class="holo-seal w-12 h-12 rounded-full border-2 border-katInk flex items-center justify-center shadow-md">
+                  <div class="w-9 h-9 rounded-full bg-katPearl border border-katInk/40 flex items-center justify-center text-center">
+                    <span class="font-monoTech text-[7px] font-extrabold text-katInk leading-[1.05]">GENUINE<br>VIP ★</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="relative z-[2] mx-auto w-16 h-3 rounded-full bg-[var(--bg)] border-2 border-katInk shadow-inner" aria-hidden="true"></div>
+
+              <div class="relative z-[2] mt-3 flex items-center justify-between gap-2">
+                <span class="font-monoTech text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.16em] text-katRose">✦ ADMIT ONE</span>
+                <span class="font-monoTech text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full bg-katInk text-white">ALL-ACCESS</span>
+              </div>
+
+              <div class="relative z-[2] text-center mt-3">
+                <p class="font-monoTech text-[10px] font-bold uppercase tracking-[0.28em] text-katRose">Soft Is Strong Edition</p>
+                <h1 class="font-display text-[2.8rem] sm:text-6xl font-extrabold tracking-tight leading-[0.88] text-katInk mt-1">ANAYNA</h1>
+                <div class="flex items-center justify-center gap-2 mt-1.5">
+                  <span class="h-px w-8 bg-katInk/30"></span>
+                  <span class="font-editorial italic text-3xl sm:text-4xl text-katRose leading-none">turns ten</span>
+                  <span class="h-px w-8 bg-katInk/30"></span>
+                </div>
+              </div>
+
+              <div class="relative z-[2] flex justify-center mt-4">
+                <div class="holo-foil shrink-0 w-28 h-28 sm:w-32 sm:h-32 rounded-2xl p-1 border-2 border-katInk shadow-md">
+                  <!-- swap src with a web-friendly anayna.jpg to show her photo -->
+                  <img id="pass-portrait" class="portrait-img w-full h-full object-cover object-top rounded-xl bg-katLavender border border-katInk/25" src="anayna.jpg" alt="Anayna, the birthday star" />
+                </div>
+              </div>
+              <div class="relative z-[2] text-center mt-2 text-sm tracking-[0.35em] text-katPurple select-none" aria-hidden="true">★★★★★★</div>
+
+              <div class="relative z-[2] mt-4 rounded-2xl bg-white/70 border-2 border-katInk p-3 flex items-end justify-between gap-3 shadow-[0_2px_0_#14111F]">
+                <div class="min-w-0">
+                  <div class="font-monoTech text-[9px] font-bold uppercase tracking-wider text-katInk/55">Admit — Guest</div>
+                  <div id="pass-guest" class="font-display text-lg sm:text-2xl font-extrabold text-katInk leading-tight break-words">VIP GUEST</div>
+                  <div class="mt-1"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-katMint border border-katInk/20 font-monoTech text-[10px] font-bold text-katInk">✓ CONFIRMED</span></div>
+                </div>
+                <div class="shrink-0 text-right">
+                  <div class="font-monoTech text-[9px] font-bold uppercase text-katInk/55">Pass No.</div>
+                  <div id="pass-serial" class="font-monoTech text-[14px] font-extrabold text-katRose">KTS-10</div>
+                </div>
+              </div>
+
+              <div class="relative z-[2] mt-3 flex items-center justify-between gap-3">
+                <canvas id="pass-qr" width="128" height="128" class="w-16 h-16 rounded-lg bg-white border-2 border-katInk" aria-label="Decorative VIP QR code"></canvas>
+                <canvas id="pass-barcode" width="420" height="70" class="flex-1 min-w-0 h-10 rounded-md bg-white border-2 border-katInk" aria-hidden="true"></canvas>
+              </div>
+
+              <div class="ticket-divider my-4 relative z-[2]" aria-hidden="true"></div>
+
+              <div class="relative z-[2] grid grid-cols-3 gap-2 text-center">
+                <div><div class="font-monoTech text-[9px] font-bold uppercase text-katInk/55">Date</div><div class="font-extrabold text-xs text-katInk">Wed, 23 Dec</div><div class="text-[10px] text-katInk/70 font-semibold">2026</div></div>
+                <div><div class="font-monoTech text-[9px] font-bold uppercase text-katInk/55">Showtime</div><div class="font-extrabold text-xs text-katInk">11 AM–2 PM</div><div class="text-[10px] text-katInk/70 font-semibold">IST</div></div>
+                <div><div class="font-monoTech text-[9px] font-bold uppercase text-katInk/55">Venue</div><div class="font-extrabold text-xs text-katInk">Malad West</div><div class="text-[10px] text-katInk/70 font-semibold">Mumbai</div></div>
+              </div>
+            </div>
+          </div>
+          <p class="text-center text-[11px] font-semibold text-katInk/55 mt-2.5 font-monoTech">Tilt your phone to shine the pass ✨ · one-of-a-kind laminate</p>
+        </div>
+
+        <div class="grid gap-2.5 mt-3">
+          <a id="reveal-whatsapp" href="https://wa.me/919833926842" target="_blank" rel="noopener noreferrer" class="pop-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-katInk font-extrabold text-sm border-2 border-katInk">
+            <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.188-1.359a9.926 9.926 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969 0-2.664-1.037-5.168-2.922-7.053A9.903 9.903 0 0 0 12.031 2zm5.822 14.281c-.246.693-1.432 1.326-1.984 1.408-.508.076-1.15.108-1.855-.115-.428-.136-.977-.318-1.682-.623-2.961-1.279-4.895-4.26-5.043-4.457-.148-.197-1.205-1.602-1.205-3.057 0-1.455.762-2.17 1.033-2.467.271-.297.592-.371.789-.371.197 0 .395.002.568.01.182.009.426-.069.666.508.246.592.838 2.045.912 2.193.074.148.123.321.025.518-.099.197-.148.321-.296.493-.148.173-.312.386-.445.518-.148.148-.302.309-.13.605.173.296.767 1.265 1.646 2.049 1.131 1.008 2.084 1.321 2.38 1.469.296.148.469.123.642-.074.173-.197.74-.863.938-1.16.197-.296.395-.247.666-.148.271.099 1.727.814 2.023.962.296.148.493.222.567.345.074.124.074.716-.172 1.409z"/></svg>
+            <span>Send my RSVP on WhatsApp</span>
+          </a>
+          <button id="reveal-download" type="button" class="pop-btn py-3 px-3 rounded-2xl bg-katLavender hover:bg-katPink/50 border-2 border-katInk font-extrabold text-xs sm:text-sm text-katInk">⬇ Save my VIP pass (PNG)</button>
         </div>
       </div>
     </section>
@@ -673,8 +671,7 @@
           whatsappLink = document.getElementById('whatsappLink'), revealWhatsapp = document.getElementById('reveal-whatsapp'),
           attendButtons = document.querySelectorAll('.attend-btn'), selBanner = document.getElementById('selected-song-banner'),
           selName = document.getElementById('selected-song-name'), clearSong = document.getElementById('clear-song'),
-          validation = document.getElementById('rsvp-validation'), rsvpStamp = document.getElementById('rsvp-stamp'),
-          viewPassBtn = document.getElementById('view-pass-btn');
+          validation = document.getElementById('rsvp-validation'), rsvpStamp = document.getElementById('rsvp-stamp');
 
       function buildText() {
         var g = state.name.trim() || 'A VIP Guest', st = state.status || 'Awaiting selection';
@@ -686,31 +683,42 @@
       }
       function syncWA() { var href = 'https://wa.me/919833926842?text=' + encodeURIComponent(buildText()); if (whatsappLink) whatsappLink.href = href; if (revealWhatsapp) revealWhatsapp.href = href; }
 
-      function clearVal() { if (validation) { validation.classList.add('hidden'); validation.textContent = ''; } if (guestName) guestName.classList.remove('field-nudge'); attendButtons.forEach(function (b) { b.classList.remove('field-nudge'); }); }
-      function nudgeName(msg) { if (validation) { validation.textContent = msg; validation.classList.remove('hidden'); } if (guestName) { guestName.classList.add('field-nudge'); try { guestName.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); } catch (e) {} guestName.focus(); } SFX.whoosh(); }
+      function clearVal() { if (validation) { validation.classList.add('hidden'); validation.textContent = ''; validation.classList.add('text-katRose'); validation.classList.remove('text-katInk/70'); } if (guestName) guestName.classList.remove('field-nudge'); attendButtons.forEach(function (b) { b.classList.remove('field-nudge'); }); }
+      function nudgeName(msg) { if (validation) { validation.textContent = msg; validation.classList.remove('hidden'); validation.classList.add('text-katRose'); validation.classList.remove('text-katInk/70'); } if (guestName) { guestName.classList.add('field-nudge'); try { guestName.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); } catch (e) {} guestName.focus(); } SFX.whoosh(); }
 
-      /* ---------- the surprise reveal ---------- */
-      var revealEl = document.getElementById('reveal'), revealDownload = document.getElementById('reveal-download'), revealClose = document.getElementById('reveal-close');
-      function openReveal(celebrate) {
-        applyGuestToPass();
-        revealEl.classList.remove('hidden');
+      /* ---------- the inline surprise reveal (with spinning loader) ---------- */
+      var passReveal = document.getElementById('pass-reveal'), passLoader = document.getElementById('pass-loader'), passCard = document.getElementById('pass-card');
+      var revealTimer = null;
+      function dropPass(celebrate) {
+        if (passLoader) passLoader.style.display = 'none';
+        if (passCard) passCard.classList.remove('hidden');
         if (pass) { pass.classList.remove('pass-pop'); void pass.offsetWidth; pass.classList.add('pass-pop'); }
         if (celebrate) {
           if (!reduce) { var fl = document.getElementById('flash'); if (fl) { fl.classList.remove('flash-go'); void fl.offsetWidth; fl.classList.add('flash-go'); } }
           SFX.win(); confetti(170);
-          setTimeout(function () { spawnStarBurst(pass); }, reduce ? 0 : 320);
+          setTimeout(function () { spawnStarBurst(pass); }, reduce ? 0 : 280);
         }
-        try { revealEl.scrollTop = 0; } catch (e) {}
       }
-      function closeReveal() { revealEl.classList.add('hidden'); }
-      if (revealClose) revealClose.addEventListener('click', function () { SFX.tap(); closeReveal(); });
+      function revealPass(celebrate) {
+        applyGuestToPass();
+        if (passReveal) passReveal.classList.remove('hidden');
+        if (celebrate && !reduce) {
+          if (passCard) passCard.classList.add('hidden');
+          if (passLoader) { passLoader.style.display = 'flex'; }
+          try { passReveal.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+          SFX.whoosh();
+          if (revealTimer) clearTimeout(revealTimer);
+          revealTimer = setTimeout(function () { dropPass(true); try { if (pass) pass.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }, 1400);
+        } else {
+          dropPass(celebrate);
+          try { passReveal.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } catch (e) {}
+        }
+      }
+      function hidePassReveal() { if (revealTimer) clearTimeout(revealTimer); if (passReveal) passReveal.classList.add('hidden'); if (passCard) passCard.classList.add('hidden'); if (passLoader) passLoader.style.display = 'none'; }
+
+      var revealDownload = document.getElementById('reveal-download');
       if (revealDownload) revealDownload.addEventListener('click', function () { downloadPass(); spawnStarBurst(revealDownload); SFX.pop(); });
       if (revealWhatsapp) revealWhatsapp.addEventListener('click', function () { syncWA(); downloadPass(); });
-
-      function markConfirmed() {
-        if (rsvpStamp) rsvpStamp.classList.remove('hidden');
-        if (viewPassBtn) { viewPassBtn.classList.remove('hidden'); viewPassBtn.classList.add('flex'); }
-      }
 
       if (guestName) guestName.addEventListener('input', function (e) { state.name = e.target.value; if (state.name.trim()) clearVal(); applyGuestToPass(); syncWA(); persist(); });
       if (guestNote) guestNote.addEventListener('input', function (e) { state.note = e.target.value; syncWA(); persist(); });
@@ -723,16 +731,17 @@
           SFX.tap(); syncWA(); persist();
           if (yes) {
             if (!state.name.trim()) { requestMotion(); nudgeName('Add your name to unlock your VIP pass 🎟️'); return; }
-            clearVal(); requestMotion(); markConfirmed(); openReveal(true);
+            clearVal(); requestMotion();
+            if (rsvpStamp) rsvpStamp.classList.remove('hidden');
+            revealPass(true);
           } else {
             clearVal();
-            if (validation) { validation.textContent = "💌 We'll miss you! Your RSVP is noted."; validation.classList.remove('hidden'); validation.classList.remove('text-katRose'); validation.classList.add('text-katInk/70'); }
-            if (viewPassBtn) { viewPassBtn.classList.add('hidden'); viewPassBtn.classList.remove('flex'); }
+            hidePassReveal();
             if (rsvpStamp) rsvpStamp.classList.add('hidden');
+            if (validation) { validation.textContent = "💌 We'll miss you! Your RSVP is noted."; validation.classList.remove('hidden'); validation.classList.remove('text-katRose'); validation.classList.add('text-katInk/70'); }
           }
         });
       });
-      if (viewPassBtn) viewPassBtn.addEventListener('click', function () { SFX.pop(); openReveal(false); });
 
       function updateSongUI() {
         songButtons.forEach(function (btn) {
@@ -791,8 +800,8 @@
         var b = new Blob([L.join('\r\n')], { type: 'text/calendar;charset=utf-8' }), u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = 'Anayna-10th-Birthday-KATSEYE.ics'; document.body.appendChild(a); a.click(); document.body.removeChild(a); SFX.pop(); setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
       });
 
-      /* ---------- persistence ---------- */
-      function persist() { store.set('kat_rsvp', JSON.stringify({ name: state.name, status: state.status, note: state.note, song: state.song })); }
+      /* ---------- persistence (name/note/song only — attendance starts fresh) ---------- */
+      function persist() { store.set('kat_rsvp', JSON.stringify({ name: state.name, note: state.note, song: state.song })); }
       function restore() {
         try {
           var raw = store.get('kat_rsvp'); if (!raw) return;
@@ -800,11 +809,6 @@
           if (d.name) { state.name = d.name; if (guestName) guestName.value = d.name; }
           if (d.note) { state.note = d.note; if (guestNote) guestNote.value = d.note; }
           if (d.song) state.song = d.song;
-          if (d.status) {
-            state.status = d.status;
-            attendButtons.forEach(function (b) { var sel = b.getAttribute('data-status') === d.status; b.setAttribute('aria-pressed', sel ? 'true' : 'false'); b.classList.toggle('bg-katInk', sel); b.classList.toggle('text-white', sel); b.classList.toggle('bg-white', !sel); b.classList.toggle('text-katInk', !sel); });
-            if (d.status.indexOf('Count us in') !== -1) markConfirmed();
-          }
         } catch (e) {}
       }
 
